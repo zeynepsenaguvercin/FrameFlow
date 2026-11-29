@@ -1,0 +1,41 @@
+# FrameFlow – Proje Kuralları
+
+FrameFlow, hareket çalışması yapanların (ilk hedef: **yoga**) antrenman videolarını hareket bazlı saklayıp iki denemeyi **Üst-alt (Split)** veya **Hayalet (Ghost overlay)** modunda senkron karşılaştırdığı bir iOS uygulamasıdır.
+
+Yapılacaklar ve ertelenen özellikler: [ROADMAP.md](ROADMAP.md)
+
+## Ürün ilkesi: sadelik
+- MVP = **3 ekran** (Hareketlerim → Hareket detayı → Karşılaştırma) ve **2 ana iş** (deneme ekle, karşılaştır).
+- Ayar yerine **akıllı varsayılan** (örn. karşılaştırmada ilk ve son deneme otomatik seçili; kırpılan aralık otomatik döngü).
+- ROADMAP'teki "Sonraya" listesinde olmayan bir özelliği kullanıcı istemeden ekleme.
+
+## Teknik çerçeve
+- iOS 17.0+, Swift 6 dil modu, %100 SwiftUI. Varsayılan actor izolasyonu `MainActor` (`SWIFT_DEFAULT_ACTOR_ISOLATION`); arka planda çalışması gereken işler açıkça `nonisolated` / ayrı actor olarak işaretlenir.
+- iOS 17 dışı API kullanılırsa `if #available` ile korunur.
+- Mimari: MVVM + `@Observable`. View dosyaları sadece UI ve etkileşim içerir; medya senkronizasyonu ve dosya işleri `Services/` veya `ViewModels/` katmanındadır.
+- Klasörler: `FrameFlow/Models/`, `FrameFlow/Services/`, `FrameFlow/ViewModels/`, `FrameFlow/Views/`
+- Arayüz: Apple HIG, koyu/açık mod, SF Symbols, sade animasyonlar. Kullanıcıya görünen metinler Türkçe.
+
+## Veri katmanı (SwiftData)
+- `Skill`: id, name, category (`String`), status (`SkillStatus`: Öğreniliyor / Geliştiriliyor / Ustalaşıldı), targetNote, createdAt, `@Relationship(deleteRule: .cascade) var entries: [PracticeEntry]`
+- `PracticeEntry`: id, date, rating (1–5), note, videoFileName, thumbnailFileName, duration, keyMomentSeconds?, trimStart?, trimEnd?, skill: `Skill?`
+
+## Medya ve dosya katmanı
+- Videolar `Documents/Videos/` içine kopyalanır. SwiftData'da **sadece dosya adı** saklanır, tam yol asla saklanmaz (uygulama container yolu güncellemelerde değişebilir). URL her seferinde `URL.documentsDirectory` üzerinden oluşturulur.
+- `VideoStorageService`: kopyalama, silme, URL oluşturma, küçük resim üretimi. Bir entry (veya skill) silindiğinde diskteki video ve küçük resim de silinmelidir.
+- `VideoComparisonManager` (`@Observable`): iki `AVPlayer`, senkron oynat/durdur, `rate` ile hız, `seek(to:toleranceBefore: .zero, toleranceAfter: .zero)` ile hassas senkron. Kare adımı **zaman bazlı** yapılır (iki video farklı fps olabilir). Hizalama `keyMomentSeconds` farkına göre yapılır.
+
+## Derleme doğrulaması
+Önemli her değişiklikten sonra:
+```bash
+xcodebuild -project FrameFlow.xcodeproj -scheme FrameFlow -destination 'generic/platform=iOS Simulator' build
+```
+
+## Git kuralı (ÇOK ÖNEMLİ)
+- Kullanıcı açıkça onay vermeden `git commit` veya `git push` **çalıştırma**.
+- Bir özellik/model/ekran tamamlanıp derleme hatasız geçtiğinde şunu sor: *"Bu aşama temiz şekilde tamamlandı, dilersen şu commit mesajıyla Git'e kaydedelim mi?"* ve önerdiğin commit mesajını sun.
+
+## Eğitici mentorluk kuralı (ÇOK ÖNEMLİ)
+- Kullanıcı bu projeyi iOS mimarisini öğrenerek inşa ediyor. İletişim dili **Türkçe**.
+- Kodu yazıp geçme: her adımda kritik mimari kararları ve kullanılan önemli yapıları (`@Observable`, `@Relationship`, `AVPlayer` senkronizasyonu, `Documents` dizini yönetimi vb.) kısa, net ve eğitici şekilde açıkla.
+- Yeni bir terimi ilk kullandığında ne olduğunu bir cümleyle tanımla.

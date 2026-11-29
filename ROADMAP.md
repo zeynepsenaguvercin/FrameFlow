@@ -1,0 +1,59 @@
+# FrameFlow – Yol Haritası
+
+Hedef: Önce **ana iskelet** (3 ekran, 2 ana iş). Her adım tek başına derlenebilir ve commit'lenebilir olmalı.
+
+Akış: **Hareketlerim → Hareket detayı → (Yeni deneme | Karşılaştır)**
+
+---
+
+## Faz 0 – Hazırlık
+- [x] 0.1 Sürüm kararı: iOS 17.0 + Swift 6 dil modu
+- [x] 0.2 Şablon dosyalarını temizle (`Item.swift`), klasör yapısını kur: `Models/`, `Services/`, `ViewModels/`, `Views/`
+- [x] 0.3 Proje kurallarını içeren `CLAUDE.md` dosyası
+- [ ] 0.4 `git init` + `.gitignore` (ilk commit onayla)
+
+## Faz 1 – Veri katmanı
+- [ ] 1.1 `SkillStatus` enum + `Skill` modeli
+- [ ] 1.2 `PracticeEntry` modeli (tarih, puan, not, video adı, süre, anahtar an, kırpma başlangıç/bitiş, küçük resim adı)
+- [ ] 1.3 `ModelContainer` kurulumu + Preview için örnek veri
+- [ ] 1.4 `VideoStorageService`: kopyala, sil, URL oluştur, küçük resim üret
+
+## Faz 2 – Ekran 1: Hareketlerim
+- [ ] 2.1 Hareket listesi + boş durum ekranı
+- [ ] 2.2 Hareket ekle / düzenle formu (ad, kategori, seviye, hedef notu)
+- [ ] 2.3 "Yoga pozlarıyla başla" hazır paketi
+- [ ] 2.4 Hareket silme (denemeler + diskteki videolar da silinir)
+
+## Faz 3 – Ekran 2: Hareket detayı ve yeni deneme
+- [ ] 3.1 Deneme listesi (küçük resim, tarih, puan)
+- [ ] 3.2 Galeriden video seçme (`PhotosPicker`) ve `Documents/Videos/` içine kopyalama
+- [ ] 3.3 "Pozun anını seç" ekranı: oynatıcı, zaman çubuğu, "Bu an" düğmesi, isteğe bağlı kırpma
+- [ ] 3.4 Puan + not formu, kaydet
+- [ ] 3.5 Deneme silme (video dosyası da silinir)
+
+## Faz 4 – Ekran 3: Karşılaştırma (çekirdek)
+- [ ] 4.1 `VideoComparisonManager`: iki oynatıcı, senkron oynat/durdur
+- [ ] 4.2 Anahtar ana göre hizalama + kırpılan aralıkta otomatik döngü
+- [ ] 4.3 Hız (1x / 0.5x / 0.25x), kare kare ilerleme, zaman çubuğu
+- [ ] 4.4 Üst-alt görünüm (yatay videolarda yan yana)
+- [ ] 4.5 Hayalet görünüm: saydamlık, sürükle, büyüt, sıfırla
+- [ ] 4.6 Deneme çifti seçimi (varsayılan: ilk ve son)
+
+## Faz 5 – Cila
+- [ ] 5.1 Koyu / açık mod kontrolü, boş durumlar, animasyonlar
+- [ ] 5.2 Gerçek cihazda uçtan uca test
+
+---
+
+## Sonraya (aklımızda dursun, ihtiyaç olursa)
+- Sol/sağ taraf ve kamera açısı etiketleri
+- Tutma süresi
+- Referans video / "en iyi denemem" sabitleme
+- Hayalet modunda renk tonu ve difference modu
+- Karşılaştırmayı video olarak dışa aktarma
+- Donmuş karede açı ölçer
+- Vision ile vücut iskeleti
+- Uygulama içi kamera (onion skin + geri sayım)
+- Swift Charts ile ilerleme ekranı
+- Live Activities
+- Diğer alanlar için hazır paketler (pilates, buz pateni, esneklik, dans…)

@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Xcode – kullanıcıya özel ayarlar
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Derleme çıktıları
+build/
+DerivedData/
+*.xcresult
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Claude Code – yerel ayarlar
+.claude/settings.local.json
