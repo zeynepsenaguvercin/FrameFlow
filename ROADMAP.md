@@ -26,11 +26,12 @@ Akış: **Hareketlerim → Hareket detayı → (Yeni deneme | Karşılaştır)**
 - [x] 2.5 "Branşlarım" ana sayfası: birden fazla branş, hazır branşlar, yeniden adlandırma ve silme
 
 ## Faz 3 – Ekran 2: Hareket detayı ve yeni deneme
-- [ ] 3.1 Deneme listesi (küçük resim, tarih, puan)
-- [ ] 3.2 Galeriden video seçme (`PhotosPicker`) ve `Documents/Videos/` içine kopyalama
-- [ ] 3.3 "Pozun anını seç" ekranı: oynatıcı, zaman çubuğu, "Bu an" düğmesi, isteğe bağlı kırpma
-- [ ] 3.4 Puan + not formu, kaydet
-- [ ] 3.5 Deneme silme (video dosyası da silinir)
+- [x] 3.1 Deneme listesi (küçük resim, tarih, puan)
+- [x] 3.2 Galeriden video seçme (`PhotosPicker`) ve `Documents/Videos/` içine kopyalama
+- [x] 3.3 "Pozun anını seç" ekranı: oynatıcı, zaman çubuğu, "Bu an" düğmesi, isteğe bağlı kırpma
+- [x] 3.4 Puan + not formu, kaydet
+- [x] 3.5 Deneme silme (video dosyası da silinir)
+- [x] 3.6 Denemeye dokununca düzenleme (an, aralık, puan, not)
 
 ## Faz 4 – Ekran 3: Karşılaştırma (çekirdek)
 - [ ] 4.1 `VideoComparisonManager`: iki oynatıcı, senkron oynat/durdur

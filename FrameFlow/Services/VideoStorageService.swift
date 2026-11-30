@@ -67,16 +67,17 @@ nonisolated struct VideoStorageService: Sendable {
 
     // MARK: - İçe aktarma
 
-    /// Geçici konumdaki bir videoyu uygulamanın kalıcı klasörüne kopyalar,
+    /// Geçici konumdaki bir videoyu uygulamanın kalıcı klasörüne **taşır**,
     /// süresini okur ve bir küçük resim üretir.
+    /// Taşıma (move) aynı disk üzerinde anında olur; büyük bir videoyu ikinci kez kopyalamayız.
     @concurrent
-    func importVideo(from sourceURL: URL) async throws -> ImportedVideo {
+    func importVideo(movingFrom sourceURL: URL) async throws -> ImportedVideo {
         try createDirectoriesIfNeeded()
 
         let fileExtension = sourceURL.pathExtension.isEmpty ? "mov" : sourceURL.pathExtension
         let fileName = "\(UUID().uuidString).\(fileExtension.lowercased())"
         let destinationURL = videoURL(for: fileName)
-        try fileManager.copyItem(at: sourceURL, to: destinationURL)
+        try fileManager.moveItem(at: sourceURL, to: destinationURL)
 
         do {
             let asset = AVURLAsset(url: destinationURL)
@@ -133,6 +134,11 @@ nonisolated struct VideoStorageService: Sendable {
         if let thumbnailFileName {
             try? fileManager.removeItem(at: thumbnailURL(for: thumbnailFileName))
         }
+    }
+
+    /// Sadece küçük resmi siler (anahtar an değişip yenisi üretildiğinde).
+    func deleteThumbnail(named fileName: String) {
+        try? fileManager.removeItem(at: thumbnailURL(for: fileName))
     }
 
     /// Birden çok denemenin dosyalarını siler (hareket ya da branş silinirken).

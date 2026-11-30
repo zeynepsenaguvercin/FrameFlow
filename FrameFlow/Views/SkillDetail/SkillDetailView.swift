@@ -3,19 +3,128 @@
 //  FrameFlow
 //
 
+import PhotosUI
 import SwiftUI
+import SwiftData
 
-/// Ekran 2: Hareket detayı. Deneme listesi ve "Yeni deneme" Faz 3'te eklenecek.
+/// Ekran 2: Hareket detayı — denemeler ve "Yeni deneme".
 struct SkillDetailView: View {
     let skill: Skill
 
+    @Environment(\.modelContext) private var modelContext
+    @State private var viewModel = SkillDetailViewModel()
+
+    /// En yeni deneme en üstte.
+    private var entries: [PracticeEntry] { skill.sortedEntries.reversed() }
+
     var body: some View {
-        ContentUnavailableView {
-            Label("Henüz deneme yok", systemImage: "video.badge.plus")
-        } description: {
-            Text(skill.targetNote.isEmpty ? "İlk denemeni ekleyerek başla." : skill.targetNote)
+        Group {
+            if skill.entries.isEmpty {
+                emptyState
+            } else {
+                entryList
+            }
         }
         .navigationTitle(skill.name)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    viewModel.isEditingSkill = true
+                } label: {
+                    Label("Hareketi düzenle", systemImage: "pencil")
+                }
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            newEntryButton
+        }
+        .onChange(of: viewModel.pickerItem) {
+            viewModel.handlePickedItem(for: skill)
+        }
+        .sheet(item: $viewModel.editorRequest) { request in
+            EntryEditorView(request: request)
+        }
+        .sheet(isPresented: $viewModel.isEditingSkill) {
+            SkillFormView(mode: .edit(skill))
+        }
+        .confirmationDialog(
+            "Deneme silinsin mi?",
+            isPresented: $viewModel.isConfirmingDeletion,
+            titleVisibility: .visible,
+            presenting: viewModel.entryPendingDeletion
+        ) { entry in
+            Button("Sil", role: .destructive) {
+                withAnimation {
+                    viewModel.delete(entry, from: modelContext)
+                }
+            }
+        } message: { _ in
+            Text("Deneme ve videosu kalıcı olarak silinecek.")
+        }
     }
+
+    // MARK: - Liste
+
+    private var entryList: some View {
+        List {
+            if !skill.targetNote.isEmpty {
+                Section("Hedef") {
+                    Label(skill.targetNote, systemImage: "scope")
+                }
+            }
+
+            Section("Denemeler (\(entries.count))") {
+                ForEach(entries) { entry in
+                    Button {
+                        viewModel.editorRequest = .edit(entry)
+                    } label: {
+                        EntryRowView(entry: entry)
+                    }
+                    .tint(.primary)
+                    .swipeActions(edge: .trailing) {
+                        Button(role: .destructive) {
+                            viewModel.entryPendingDeletion = entry
+                        } label: {
+                            Label("Sil", systemImage: "trash")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - Boş durum
+
+    private var emptyState: some View {
+        ContentUnavailableView {
+            Label("Henüz deneme yok", systemImage: "video.badge.plus")
+        } description: {
+            Text(skill.targetNote.isEmpty
+                 ? "Galeriden bir antrenman videosu seçerek ilk denemeni ekle."
+                 : skill.targetNote)
+        }
+    }
+
+    // MARK: - Yeni deneme
+
+    private var newEntryButton: some View {
+        // PhotosPicker galeri izni istemez: kullanıcı sadece seçtiği videoyu bizimle paylaşır.
+        PhotosPicker(selection: $viewModel.pickerItem, matching: .videos) {
+            Label("Yeni deneme", systemImage: "video.badge.plus")
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        .padding(.horizontal)
+        .padding(.bottom, 8)
+    }
+}
+
+#Preview {
+    NavigationStack {
+        SkillDetailView(skill: SampleData.yoga.sortedSkills[0])
+    }
+    .modelContainer(SampleData.container)
 }

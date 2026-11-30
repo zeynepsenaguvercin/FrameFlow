@@ -1,0 +1,129 @@
+//
+//  KeyMomentStepView.swift
+//  FrameFlow
+//
+
+import SwiftUI
+
+/// Adım 1: Videoyu pozun oturduğu ana getir ve işaretle. Kırpma isteğe bağlı.
+struct KeyMomentStepView: View {
+    let viewModel: EntryEditorViewModel
+    let player: PlayerController
+
+    var body: some View {
+        VStack(spacing: 16) {
+            PlayerView(player: player.player)
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .frame(maxHeight: .infinity)
+
+            VStack(spacing: 2) {
+                ScrubberBar(
+                    currentTime: player.currentTime,
+                    duration: player.duration,
+                    trimStart: viewModel.trimStart,
+                    trimEnd: viewModel.trimEnd,
+                    keyMoment: viewModel.keyMoment
+                ) { time in
+                    player.pause()
+                    player.seek(to: time)
+                }
+
+                HStack {
+                    Text(player.currentTime.timecode)
+                    Spacer()
+                    Text(player.duration.timecode)
+                }
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+            }
+
+            playbackControls
+            markButtons
+
+            Text("Videoyu pozun tam oturduğu ana getir ve ★ Pozun anı'na dokun. Başlangıç ve bitiş isteğe bağlı.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+
+            if viewModel.hasMarks {
+                Button("İşaretleri temizle", role: .destructive) {
+                    viewModel.clearMarks()
+                }
+                .font(.footnote)
+            }
+        }
+        .padding()
+    }
+
+    private var playbackControls: some View {
+        HStack(spacing: 40) {
+            Button {
+                player.step(frames: -1)
+            } label: {
+                Image(systemName: "backward.frame.fill")
+            }
+            .accessibilityLabel("Bir kare geri")
+
+            Button {
+                player.togglePlayPause()
+            } label: {
+                Image(systemName: player.isPlaying ? "pause.fill" : "play.fill")
+                    .font(.title)
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel(player.isPlaying ? "Durdur" : "Oynat")
+
+            Button {
+                player.step(frames: 1)
+            } label: {
+                Image(systemName: "forward.frame.fill")
+            }
+            .accessibilityLabel("Bir kare ileri")
+        }
+        .font(.title2)
+    }
+
+    private var markButtons: some View {
+        HStack(spacing: 12) {
+            markButton("Başlangıç", systemImage: "arrow.right.to.line", value: viewModel.trimStart) {
+                viewModel.markTrimStart()
+            }
+
+            Button {
+                viewModel.markKeyMoment()
+            } label: {
+                VStack(spacing: 2) {
+                    Label("Pozun anı", systemImage: viewModel.keyMoment == nil ? "star" : "star.fill")
+                        .font(.headline)
+                    Text(viewModel.keyMoment?.timecode ?? "—")
+                        .font(.caption2.monospacedDigit())
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+
+            markButton("Bitiş", systemImage: "arrow.left.to.line", value: viewModel.trimEnd) {
+                viewModel.markTrimEnd()
+            }
+        }
+    }
+
+    private func markButton(
+        _ title: String,
+        systemImage: String,
+        value: Double?,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            VStack(spacing: 2) {
+                Image(systemName: systemImage)
+                Text(title).font(.caption)
+                Text(value?.timecode ?? "—")
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+            .frame(width: 72)
+        }
+        .buttonStyle(.bordered)
+    }
+}
