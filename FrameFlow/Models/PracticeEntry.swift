@@ -61,4 +61,9 @@ final class PracticeEntry {
     var effectiveEnd: Double { trimEnd ?? duration }
     /// Hizalama noktası (işaretlenmemişse kırpılan aralığın başı).
     var effectiveKeyMoment: Double { keyMomentSeconds ?? effectiveStart }
+
+    /// Diskteki dosya adlarının, arka plan servisine güvenle verilebilen kopyası.
+    var storedFiles: StoredVideoFiles {
+        StoredVideoFiles(videoFileName: videoFileName, thumbnailFileName: thumbnailFileName)
+    }
 }

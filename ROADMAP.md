@@ -18,11 +18,12 @@ Akış: **Hareketlerim → Hareket detayı → (Yeni deneme | Karşılaştır)**
 - [x] 1.3 `ModelContainer` kurulumu + Preview için örnek veri
 - [x] 1.4 `VideoStorageService`: kopyala, sil, URL oluştur, küçük resim üret
 
-## Faz 2 – Ekran 1: Hareketlerim
-- [ ] 2.1 Hareket listesi + boş durum ekranı
-- [ ] 2.2 Hareket ekle / düzenle formu (ad, kategori, seviye, hedef notu)
-- [ ] 2.3 "Yoga pozlarıyla başla" hazır paketi
-- [ ] 2.4 Hareket silme (denemeler + diskteki videolar da silinir)
+## Faz 2 – Branşlar ve hareketler
+- [x] 2.1 Hareket listesi + boş durum ekranı
+- [x] 2.2 Hareket ekle / düzenle formu (ad, seviye, hedef notu)
+- [x] 2.3 "Yoga pozlarıyla başla" hazır paketi
+- [x] 2.4 Hareket silme (denemeler + diskteki videolar da silinir)
+- [x] 2.5 "Branşlarım" ana sayfası: birden fazla branş, hazır branşlar, yeniden adlandırma ve silme
 
 ## Faz 3 – Ekran 2: Hareket detayı ve yeni deneme
 - [ ] 3.1 Deneme listesi (küçük resim, tarih, puan)

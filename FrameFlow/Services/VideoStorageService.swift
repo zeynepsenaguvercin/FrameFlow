@@ -13,6 +13,15 @@ nonisolated struct ImportedVideo: Sendable {
     let duration: Double
 }
 
+/// Bir denemenin diskteki dosya adları.
+///
+/// `@Model` nesneleri ana iş parçacığına bağlıdır ve iş parçacıkları arasında
+/// güvenle taşınamaz. Silme gibi işler için sadece bu basit, `Sendable` kopyayı veririz.
+nonisolated struct StoredVideoFiles: Sendable {
+    let videoFileName: String
+    let thumbnailFileName: String?
+}
+
 nonisolated enum VideoStorageError: LocalizedError {
     case invalidDuration
 
@@ -109,6 +118,12 @@ nonisolated struct VideoStorageService: Sendable {
         return fileName
     }
 
+    /// Küçük resmi diskten arka planda okur.
+    @concurrent
+    func loadThumbnail(named fileName: String) async -> UIImage? {
+        UIImage(contentsOfFile: thumbnailURL(for: fileName).path(percentEncoded: false))
+    }
+
     // MARK: - Silme
 
     /// Bir denemeye ait video ve küçük resmi diskten siler.
@@ -117,6 +132,13 @@ nonisolated struct VideoStorageService: Sendable {
         try? fileManager.removeItem(at: videoURL(for: videoFileName))
         if let thumbnailFileName {
             try? fileManager.removeItem(at: thumbnailURL(for: thumbnailFileName))
+        }
+    }
+
+    /// Birden çok denemenin dosyalarını siler (hareket ya da branş silinirken).
+    func deleteFiles(_ files: [StoredVideoFiles]) {
+        for file in files {
+            deleteFiles(videoFileName: file.videoFileName, thumbnailFileName: file.thumbnailFileName)
         }
     }
 

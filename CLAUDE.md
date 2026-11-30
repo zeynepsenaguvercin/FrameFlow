@@ -5,7 +5,8 @@ FrameFlow, hareket çalışması yapanların (ilk hedef: **yoga**) antrenman vid
 Yapılacaklar ve ertelenen özellikler: [ROADMAP.md](ROADMAP.md)
 
 ## Ürün ilkesi: sadelik
-- MVP = **3 ekran** (Hareketlerim → Hareket detayı → Karşılaştırma) ve **2 ana iş** (deneme ekle, karşılaştır).
+- Gezinme: **Branşlarım** (ana sayfa) → **Hareketler** → **Hareket detayı** → **Karşılaştırma**. Kullanıcı birden fazla branşı (örn. Yoga + Buz pateni) birlikte çalışabilir.
+- **2 ana iş**: deneme ekle, karşılaştır.
 - Ayar yerine **akıllı varsayılan** (örn. karşılaştırmada ilk ve son deneme otomatik seçili; kırpılan aralık otomatik döngü).
 - ROADMAP'teki "Sonraya" listesinde olmayan bir özelliği kullanıcı istemeden ekleme.
 
@@ -17,7 +18,9 @@ Yapılacaklar ve ertelenen özellikler: [ROADMAP.md](ROADMAP.md)
 - Arayüz: Apple HIG, koyu/açık mod, SF Symbols, sade animasyonlar. Kullanıcıya görünen metinler Türkçe.
 
 ## Veri katmanı (SwiftData)
-- `Skill`: id, name, category (`String`), status (`SkillStatus`: Öğreniliyor / Geliştiriliyor / Ustalaşıldı), targetNote, createdAt, `@Relationship(deleteRule: .cascade) var entries: [PracticeEntry]`
+- `Discipline` (branş): id, name, symbolName (SF Symbol), createdAt, `@Relationship(deleteRule: .cascade) var skills: [Skill]`. Hazır branşlar `DisciplinePreset`'te (veritabanı modeli değil); hazır hareket paketi branş adıyla eşleşir (`StarterPack`).
+- `Skill`: id, name, statusRaw (`SkillStatus`: Öğreniliyor / Geliştiriliyor / Ustalaşıldı, kodda `status` ile), targetNote, createdAt, discipline: `Discipline?`, `@Relationship(deleteRule: .cascade) var entries: [PracticeEntry]`
+- Silme sırası: önce dosya adlarını topla (`storedFiles`) → veritabanından sil ve `save()` → başarılıysa diskteki dosyaları sil.
 - `PracticeEntry`: id, date, rating (1–5), note, videoFileName, thumbnailFileName, duration, keyMomentSeconds?, trimStart?, trimEnd?, skill: `Skill?`
 
 ## Medya ve dosya katmanı

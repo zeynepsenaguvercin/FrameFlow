@@ -15,7 +15,7 @@ enum SampleData {
         let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
         do {
             let container = try ModelContainer(
-                for: Skill.self, PracticeEntry.self,
+                for: Discipline.self, Skill.self, PracticeEntry.self,
                 configurations: configuration
             )
             insertSamples(into: container.mainContext)
@@ -25,17 +25,35 @@ enum SampleData {
         }
     }()
 
+    /// Preview'larda kullanılacak örnek "Yoga" branşı.
+    static var yoga: Discipline {
+        let descriptor = FetchDescriptor<Discipline>(predicate: #Predicate { $0.name == "Yoga" })
+        guard let yoga = try? container.mainContext.fetch(descriptor).first else {
+            fatalError("Örnek Yoga branşı bulunamadı.")
+        }
+        return yoga
+    }
+
     private static func insertSamples(into context: ModelContext) {
+        let yoga = Discipline(name: "Yoga", symbolName: "figure.yoga")
+        let skating = Discipline(name: "Buz pateni", symbolName: "figure.ice.skating")
+        context.insert(yoga)
+        context.insert(skating)
+
         let downwardDog = Skill(
             name: "Aşağı Bakan Köpek",
-            category: "Yoga",
             status: .improving,
             targetNote: "Topuklar yere değsin, sırt düz kalsın."
         )
-        let crow = Skill(name: "Karga Duruşu", category: "Yoga", status: .learning)
-        let warrior = Skill(name: "Savaşçı II", category: "Yoga", status: .mastered)
+        let crow = Skill(name: "Karga Duruşu", status: .learning)
+        let warrior = Skill(name: "Savaşçı II", status: .mastered)
+        let spin = Skill(name: "Dik Pirouette", status: .learning)
 
-        [downwardDog, crow, warrior].forEach(context.insert)
+        for skill in [downwardDog, crow, warrior, spin] {
+            context.insert(skill)
+        }
+        yoga.skills.append(contentsOf: [downwardDog, crow, warrior])
+        skating.skills.append(spin)
 
         let calendar = Calendar.current
         downwardDog.entries.append(contentsOf: [
@@ -47,7 +65,7 @@ enum SampleData {
                 duration: 14
             ),
             PracticeEntry(
-                date: .now,
+                date: calendar.date(byAdding: .day, value: -2, to: .now) ?? .now,
                 rating: 4,
                 note: "Sırt daha düz.",
                 videoFileName: "sample-2.mov",

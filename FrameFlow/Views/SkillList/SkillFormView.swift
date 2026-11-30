@@ -1,0 +1,76 @@
+//
+//  SkillFormView.swift
+//  FrameFlow
+//
+
+import SwiftUI
+import SwiftData
+
+/// Hareket ekleme / düzenleme formu.
+struct SkillFormView: View {
+    let mode: SkillFormMode
+
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+    @State private var draft: SkillDraft
+
+    init(mode: SkillFormMode) {
+        self.mode = mode
+        switch mode {
+        case .new: _draft = State(initialValue: SkillDraft())
+        case .edit(let skill): _draft = State(initialValue: SkillDraft(skill: skill))
+        }
+    }
+
+    private var title: String {
+        switch mode {
+        case .new: "Yeni hareket"
+        case .edit: "Hareketi düzenle"
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Hareketin adı", text: $draft.name)
+                        .textInputAutocapitalization(.sentences)
+                }
+
+                Section("Seviye") {
+                    Picker("Seviye", selection: $draft.status) {
+                        ForEach(SkillStatus.allCases) { status in
+                            Text(status.title).tag(status)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                }
+
+                Section("Hedef") {
+                    TextField("Neye dikkat ediyorsun?", text: $draft.targetNote, axis: .vertical)
+                        .lineLimit(2...5)
+                }
+            }
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Vazgeç") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Kaydet") {
+                        draft.save(for: mode, in: modelContext)
+                        dismiss()
+                    }
+                    .disabled(!draft.isValid)
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    SkillFormView(mode: .new(SampleData.yoga))
+        .modelContainer(SampleData.container)
+}

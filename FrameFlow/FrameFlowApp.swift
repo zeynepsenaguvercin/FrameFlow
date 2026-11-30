@@ -12,11 +12,11 @@ import SwiftData
 struct FrameFlowApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            DisciplineListView()
         }
         // Veritabanını oluşturur ve tüm alt view'lara `modelContext` olarak dağıtır.
-        // PracticeEntry, Skill ile ilişkili olduğu için otomatik dahil olur;
+        // İlişkili modeller (Skill, PracticeEntry) otomatik dahil olur;
         // yine de açıkça yazmak okunabilirliği artırır.
-        .modelContainer(for: [Skill.self, PracticeEntry.self])
+        .modelContainer(for: [Discipline.self, Skill.self, PracticeEntry.self])
     }
 }
