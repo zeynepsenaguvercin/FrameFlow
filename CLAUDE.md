@@ -13,6 +13,8 @@ Yapılacaklar ve ertelenen özellikler: [ROADMAP.md](ROADMAP.md)
 ## Teknik çerçeve
 - iOS 17.0+, Swift 6 dil modu, %100 SwiftUI. Varsayılan actor izolasyonu `MainActor` (`SWIFT_DEFAULT_ACTOR_ISOLATION`); arka planda çalışması gereken işler açıkça `nonisolated` / ayrı actor olarak işaretlenir.
 - iOS 17 dışı API kullanılırsa `if #available` ile korunur.
+- View `init`'inde ağır nesne (AVPlayer, ağır ViewModel) oluşturma: SwiftUI `init`'i sık ve hatta ekran açılmadan çağırabilir. Bunları `onAppear`/`.task` içinde oluştur; `!` ile zorla açma kullanma.
+- Proje dili Türkçe (`development: tr`): tarih/saat biçimleri Türkçe görünür.
 - Mimari: MVVM + `@Observable`. View dosyaları sadece UI ve etkileşim içerir; medya senkronizasyonu ve dosya işleri `Services/` veya `ViewModels/` katmanındadır.
 - Klasörler: `FrameFlow/Models/`, `FrameFlow/Services/`, `FrameFlow/ViewModels/`, `FrameFlow/Views/`
 - Arayüz: Apple HIG, koyu/açık mod, SF Symbols, sade animasyonlar. Kullanıcıya görünen metinler Türkçe.

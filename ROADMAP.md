@@ -34,12 +34,12 @@ Akış: **Hareketlerim → Hareket detayı → (Yeni deneme | Karşılaştır)**
 - [x] 3.6 Denemeye dokununca düzenleme (an, aralık, puan, not)
 
 ## Faz 4 – Ekran 3: Karşılaştırma (çekirdek)
-- [ ] 4.1 `VideoComparisonManager`: iki oynatıcı, senkron oynat/durdur
-- [ ] 4.2 Anahtar ana göre hizalama + kırpılan aralıkta otomatik döngü
-- [ ] 4.3 Hız (1x / 0.5x / 0.25x), kare kare ilerleme, zaman çubuğu
-- [ ] 4.4 Üst-alt görünüm (yatay videolarda yan yana)
-- [ ] 4.5 Hayalet görünüm: saydamlık, sürükle, büyüt, sıfırla
-- [ ] 4.6 Deneme çifti seçimi (varsayılan: ilk ve son)
+- [x] 4.1 `VideoComparisonManager`: iki oynatıcı, senkron oynat/durdur
+- [x] 4.2 Anahtar ana göre hizalama + kırpılan aralıkta otomatik döngü
+- [x] 4.3 Hız (1x / 0.5x / 0.25x), kare kare ilerleme, zaman çubuğu
+- [x] 4.4 Bölünmüş görünüm (dikey videolar yan yana, yatay videolar alt alta)
+- [x] 4.5 Hayalet görünüm: saydamlık, sürükle, büyüt, sıfırla
+- [x] 4.6 Deneme çifti seçimi (varsayılan: ilk ve son)
 
 ## Faz 5 – Cila
 - [ ] 5.1 Koyu / açık mod kontrolü, boş durumlar, animasyonlar

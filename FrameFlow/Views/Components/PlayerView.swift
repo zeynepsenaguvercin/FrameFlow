@@ -13,12 +13,14 @@ import SwiftUI
 /// `UIViewRepresentable` ile SwiftUI'a taşıyoruz; kontrolleri kendimiz çiziyoruz.
 struct PlayerView: UIViewRepresentable {
     let player: AVPlayer
+    /// Ghost modunda üstteki katmanın siyah kenar boşlukları alttakini örtmesin diye şeffaf.
+    var isTransparent = false
 
     func makeUIView(context: Context) -> PlayerUIView {
         let view = PlayerUIView()
         view.playerLayer.player = player
         view.playerLayer.videoGravity = .resizeAspect
-        view.backgroundColor = .black
+        view.backgroundColor = isTransparent ? .clear : .black
         return view
     }
 

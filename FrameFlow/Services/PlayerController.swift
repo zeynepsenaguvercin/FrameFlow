@@ -20,15 +20,16 @@ final class PlayerController {
     private(set) var isPlaying = false
 
     // Arayüzü ilgilendirmeyen iç durum: gözlemlenmesine gerek yok.
+    @ObservationIgnored private let seeker: PrecisionSeeker
     @ObservationIgnored private var timeObserver: Any?
-    @ObservationIgnored private var isSeekInProgress = false
-    @ObservationIgnored private var seekTarget: Double = 0
 
     init(url: URL, duration: Double) {
-        self.player = AVPlayer(url: url)
-        self.duration = duration
+        let player = AVPlayer(url: url)
         player.isMuted = true          // Hareket analizinde ses gerekmiyor.
         player.actionAtItemEnd = .pause
+        self.player = player
+        self.duration = duration
+        self.seeker = PrecisionSeeker(player: player)
 
         // Saniyede 30 kez geçerli zamanı bildirir. Ayrıca oynatma başlayınca/durunca
         // ve zaman atlayınca (sarma, kare adımı) da çağrılır.
@@ -44,7 +45,7 @@ final class PlayerController {
     }
 
     private func handleTick(seconds: Double) {
-        if !isSeekInProgress, seconds.isFinite {
+        if !seeker.isSeeking, seconds.isFinite {
             currentTime = seconds
         }
         isPlaying = player.timeControlStatus != .paused
@@ -71,35 +72,10 @@ final class PlayerController {
 
     // MARK: - Sarma
 
-    /// Kare-hassas sarma. Parmak hızlı sürüklenirken her konum için yeni bir `seek`
-    /// başlatmak oynatıcıyı boğar; bu yüzden bir sarma bitmeden yenisini başlatmayız,
-    /// sadece en son hedefi hatırlarız ("chase" yöntemi).
     func seek(to seconds: Double) {
         let clamped = min(max(0, seconds), duration)
         currentTime = clamped
-        seekTarget = clamped
-        if !isSeekInProgress {
-            performSeek()
-        }
-    }
-
-    private func performSeek() {
-        isSeekInProgress = true
-        let target = seekTarget
-        Task { [weak self] in
-            guard let self else { return }
-            // `.zero` tolerans: en yakın anahtar kareye değil, tam istenen kareye git.
-            _ = await self.player.seek(
-                to: CMTime(seconds: target, preferredTimescale: 600),
-                toleranceBefore: .zero,
-                toleranceAfter: .zero
-            )
-            if target == self.seekTarget {
-                self.isSeekInProgress = false
-            } else {
-                self.performSeek()   // Bu sırada yeni bir hedef geldi; ona git.
-            }
-        }
+        seeker.seek(to: clamped)
     }
 
     /// Kare kare ilerle / geri git. Tek video için `step(byCount:)` tam kare hassasiyeti verir.

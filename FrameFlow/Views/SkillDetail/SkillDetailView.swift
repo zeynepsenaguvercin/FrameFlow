@@ -37,7 +37,10 @@ struct SkillDetailView: View {
             }
         }
         .safeAreaInset(edge: .bottom) {
-            newEntryButton
+            bottomButtons
+        }
+        .navigationDestination(isPresented: $viewModel.isComparing) {
+            ComparisonView(skill: skill)
         }
         .onChange(of: viewModel.pickerItem) {
             viewModel.handlePickedItem(for: skill)
@@ -106,16 +109,30 @@ struct SkillDetailView: View {
         }
     }
 
-    // MARK: - Yeni deneme
+    // MARK: - Alt düğmeler
 
-    private var newEntryButton: some View {
-        // PhotosPicker galeri izni istemez: kullanıcı sadece seçtiği videoyu bizimle paylaşır.
-        PhotosPicker(selection: $viewModel.pickerItem, matching: .videos) {
-            Label("Yeni deneme", systemImage: "video.badge.plus")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
+    private var bottomButtons: some View {
+        HStack(spacing: 12) {
+            // Karşılaştırma için en az iki deneme gerekir.
+            if skill.entries.count >= 2 {
+                Button {
+                    viewModel.isComparing = true
+                } label: {
+                    Label("Karşılaştır", systemImage: "square.split.2x1")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+            }
+
+            // PhotosPicker galeri izni istemez: kullanıcı sadece seçtiği videoyu bizimle paylaşır.
+            PhotosPicker(selection: $viewModel.pickerItem, matching: .videos) {
+                Label("Yeni deneme", systemImage: "video.badge.plus")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
         }
-        .buttonStyle(.borderedProminent)
         .controlSize(.large)
         .padding(.horizontal)
         .padding(.bottom, 8)

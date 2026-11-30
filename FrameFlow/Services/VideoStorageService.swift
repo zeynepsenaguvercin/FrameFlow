@@ -119,6 +119,20 @@ nonisolated struct VideoStorageService: Sendable {
         return fileName
     }
 
+    /// Videonun ekranda göründüğü en/boy oranı (dönüş bilgisi dahil). Yatay > 1, dikey < 1.
+    @concurrent
+    func videoAspectRatio(forVideo fileName: String) async -> Double? {
+        let asset = AVURLAsset(url: videoURL(for: fileName))
+        guard let track = try? await asset.loadTracks(withMediaType: .video).first,
+              let (size, transform) = try? await track.load(.naturalSize, .preferredTransform)
+        else { return nil }
+        // Telefonla dikey çekilen videolar yatay kaydedilip bir dönüş bilgisiyle saklanır.
+        let displayed = size.applying(transform)
+        let height = abs(displayed.height)
+        guard height > 0 else { return nil }
+        return abs(displayed.width) / height
+    }
+
     /// Küçük resmi diskten arka planda okur.
     @concurrent
     func loadThumbnail(named fileName: String) async -> UIImage? {

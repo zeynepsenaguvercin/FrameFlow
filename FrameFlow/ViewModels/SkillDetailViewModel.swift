@@ -16,6 +16,7 @@ final class SkillDetailViewModel {
     /// Açık olan deneme düzenleyici.
     var editorRequest: EntryEditorRequest?
     var isEditingSkill = false
+    var isComparing = false
 
     var entryPendingDeletion: PracticeEntry?
     var isConfirmingDeletion: Bool {
