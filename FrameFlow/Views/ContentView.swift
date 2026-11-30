@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 /// Geçici kök ekran. Faz 2'de "Hareketlerim" listesiyle değiştirilecek.
 struct ContentView: View {
@@ -23,4 +24,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .modelContainer(SampleData.container)
 }

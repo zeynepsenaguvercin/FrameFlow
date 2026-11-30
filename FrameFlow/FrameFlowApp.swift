@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct FrameFlowApp: App {
@@ -13,6 +14,9 @@ struct FrameFlowApp: App {
         WindowGroup {
             ContentView()
         }
-        // SwiftData ModelContainer, Faz 1.3'te Skill ve PracticeEntry modelleriyle eklenecek.
+        // Veritabanını oluşturur ve tüm alt view'lara `modelContext` olarak dağıtır.
+        // PracticeEntry, Skill ile ilişkili olduğu için otomatik dahil olur;
+        // yine de açıkça yazmak okunabilirliği artırır.
+        .modelContainer(for: [Skill.self, PracticeEntry.self])
     }
 }

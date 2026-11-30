@@ -10,13 +10,13 @@ Akış: **Hareketlerim → Hareket detayı → (Yeni deneme | Karşılaştır)**
 - [x] 0.1 Sürüm kararı: iOS 17.0 + Swift 6 dil modu
 - [x] 0.2 Şablon dosyalarını temizle (`Item.swift`), klasör yapısını kur: `Models/`, `Services/`, `ViewModels/`, `Views/`
 - [x] 0.3 Proje kurallarını içeren `CLAUDE.md` dosyası
-- [ ] 0.4 `git init` + `.gitignore` (ilk commit onayla)
+- [x] 0.4 `git init` + `.gitignore` (ilk commit onayla)
 
 ## Faz 1 – Veri katmanı
-- [ ] 1.1 `SkillStatus` enum + `Skill` modeli
-- [ ] 1.2 `PracticeEntry` modeli (tarih, puan, not, video adı, süre, anahtar an, kırpma başlangıç/bitiş, küçük resim adı)
-- [ ] 1.3 `ModelContainer` kurulumu + Preview için örnek veri
-- [ ] 1.4 `VideoStorageService`: kopyala, sil, URL oluştur, küçük resim üret
+- [x] 1.1 `SkillStatus` enum + `Skill` modeli
+- [x] 1.2 `PracticeEntry` modeli (tarih, puan, not, video adı, süre, anahtar an, kırpma başlangıç/bitiş, küçük resim adı)
+- [x] 1.3 `ModelContainer` kurulumu + Preview için örnek veri
+- [x] 1.4 `VideoStorageService`: kopyala, sil, URL oluştur, küçük resim üret
 
 ## Faz 2 – Ekran 1: Hareketlerim
 - [ ] 2.1 Hareket listesi + boş durum ekranı

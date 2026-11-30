@@ -1,0 +1,129 @@
+//
+//  VideoStorageService.swift
+//  FrameFlow
+//
+
+import AVFoundation
+import UIKit
+
+/// İçe aktarılan bir videonun diske yazıldıktan sonraki bilgileri.
+nonisolated struct ImportedVideo: Sendable {
+    let videoFileName: String
+    let thumbnailFileName: String?
+    let duration: Double
+}
+
+nonisolated enum VideoStorageError: LocalizedError {
+    case invalidDuration
+
+    var errorDescription: String? {
+        switch self {
+        case .invalidDuration: "Video süresi okunamadı."
+        }
+    }
+}
+
+/// Video ve küçük resim dosyalarını `Documents/` altında yönetir.
+///
+/// Dosya düzeni:
+/// - `Documents/Videos/<UUID>.mov`
+/// - `Documents/Thumbnails/<UUID>.jpg`
+///
+/// Proje varsayılan olarak her şeyi ana iş parçacığında (MainActor) çalıştırır.
+/// Bu servis `nonisolated` işaretli; ağır işler (kopyalama, kare çıkarma)
+/// `@concurrent` ile arka planda çalışır ve arayüzü dondurmaz.
+nonisolated struct VideoStorageService: Sendable {
+    static let shared = VideoStorageService()
+
+    private var fileManager: FileManager { .default }
+
+    var videosDirectory: URL {
+        URL.documentsDirectory.appending(path: "Videos", directoryHint: .isDirectory)
+    }
+
+    var thumbnailsDirectory: URL {
+        URL.documentsDirectory.appending(path: "Thumbnails", directoryHint: .isDirectory)
+    }
+
+    // MARK: - URL oluşturma
+
+    /// Saklanan dosya adından her seferinde güncel tam yolu üretir.
+    func videoURL(for fileName: String) -> URL {
+        videosDirectory.appending(path: fileName)
+    }
+
+    func thumbnailURL(for fileName: String) -> URL {
+        thumbnailsDirectory.appending(path: fileName)
+    }
+
+    // MARK: - İçe aktarma
+
+    /// Geçici konumdaki bir videoyu uygulamanın kalıcı klasörüne kopyalar,
+    /// süresini okur ve bir küçük resim üretir.
+    @concurrent
+    func importVideo(from sourceURL: URL) async throws -> ImportedVideo {
+        try createDirectoriesIfNeeded()
+
+        let fileExtension = sourceURL.pathExtension.isEmpty ? "mov" : sourceURL.pathExtension
+        let fileName = "\(UUID().uuidString).\(fileExtension.lowercased())"
+        let destinationURL = videoURL(for: fileName)
+        try fileManager.copyItem(at: sourceURL, to: destinationURL)
+
+        do {
+            let asset = AVURLAsset(url: destinationURL)
+            let duration = try await asset.load(.duration).seconds
+            guard duration.isFinite, duration > 0 else { throw VideoStorageError.invalidDuration }
+
+            // Küçük resim üretilemezse içe aktarma yine de başarılı sayılır.
+            let thumbnailFileName = try? await makeThumbnail(forVideo: fileName, at: min(1, duration / 2))
+
+            return ImportedVideo(videoFileName: fileName, thumbnailFileName: thumbnailFileName, duration: duration)
+        } catch {
+            // Yarım kalan içe aktarmada diskte çöp dosya bırakma.
+            try? fileManager.removeItem(at: destinationURL)
+            throw error
+        }
+    }
+
+    // MARK: - Küçük resim
+
+    /// Videonun belirtilen anından bir JPEG küçük resim üretir ve dosya adını döner.
+    /// Anahtar an değiştiğinde küçük resmi o andan yeniden üretmek için de kullanılır.
+    @concurrent
+    func makeThumbnail(forVideo videoFileName: String, at seconds: Double) async throws -> String {
+        try createDirectoriesIfNeeded()
+
+        let asset = AVURLAsset(url: videoURL(for: videoFileName))
+        let generator = AVAssetImageGenerator(asset: asset)
+        generator.appliesPreferredTrackTransform = true   // Dikey çekilen videolar yan dönmesin.
+        generator.maximumSize = CGSize(width: 400, height: 400)
+
+        let time = CMTime(seconds: seconds, preferredTimescale: 600)
+        let (cgImage, _) = try await generator.image(at: time)
+
+        guard let data = UIImage(cgImage: cgImage).jpegData(compressionQuality: 0.7) else {
+            throw CocoaError(.fileWriteUnknown)
+        }
+        let fileName = "\(UUID().uuidString).jpg"
+        try data.write(to: thumbnailURL(for: fileName), options: .atomic)
+        return fileName
+    }
+
+    // MARK: - Silme
+
+    /// Bir denemeye ait video ve küçük resmi diskten siler.
+    /// Dosya zaten yoksa sessizce geçer (silme işlemi tekrar çağrılabilir olmalı).
+    func deleteFiles(videoFileName: String, thumbnailFileName: String?) {
+        try? fileManager.removeItem(at: videoURL(for: videoFileName))
+        if let thumbnailFileName {
+            try? fileManager.removeItem(at: thumbnailURL(for: thumbnailFileName))
+        }
+    }
+
+    // MARK: - Yardımcılar
+
+    private func createDirectoriesIfNeeded() throws {
+        try fileManager.createDirectory(at: videosDirectory, withIntermediateDirectories: true)
+        try fileManager.createDirectory(at: thumbnailsDirectory, withIntermediateDirectories: true)
+    }
+}
