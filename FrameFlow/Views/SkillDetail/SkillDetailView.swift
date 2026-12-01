@@ -112,6 +112,20 @@ struct SkillDetailView: View {
     // MARK: - Alt düğmeler
 
     private var bottomButtons: some View {
+        VStack(spacing: 10) {
+            // İlk denemede, kullanıcı galeri seçicisini henüz tanımıyorken göster.
+            if skill.entries.isEmpty {
+                PhotoPrivacyNote()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            actionButtons
+        }
+        .padding(.horizontal)
+        .padding(.bottom, 8)
+    }
+
+    private var actionButtons: some View {
         HStack(spacing: 12) {
             // Karşılaştırma için en az iki deneme gerekir.
             if skill.entries.count >= 2 {
@@ -126,7 +140,13 @@ struct SkillDetailView: View {
             }
 
             // PhotosPicker galeri izni istemez: kullanıcı sadece seçtiği videoyu bizimle paylaşır.
-            PhotosPicker(selection: $viewModel.pickerItem, matching: .videos) {
+            // `.current`: videoyu kaydedildiği biçimde (çoğunlukla HEVC) al. Varsayılan `.automatic`
+            // gerçek cihazda videoyu H.264'e dönüştürüp içe aktarmayı çok yavaşlatabilir.
+            PhotosPicker(
+                selection: $viewModel.pickerItem,
+                matching: .videos,
+                preferredItemEncoding: .current
+            ) {
                 Label("Yeni deneme", systemImage: "video.badge.plus")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
@@ -134,8 +154,6 @@ struct SkillDetailView: View {
             .buttonStyle(.borderedProminent)
         }
         .controlSize(.large)
-        .padding(.horizontal)
-        .padding(.bottom, 8)
     }
 }
 

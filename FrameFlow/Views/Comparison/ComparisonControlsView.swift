@@ -67,7 +67,7 @@ struct ComparisonControlsView: View {
                         .font(.subheadline.monospacedDigit().weight(.semibold))
                         .frame(minWidth: 52)
                         .padding(.vertical, 6)
-                        .background(.quaternary.opacity(0.6), in: Capsule())
+                        .background(Color(.tertiarySystemFill), in: Capsule())
                 }
                 .accessibilityLabel("Oynatma hızı \(rateText)")
             }
@@ -75,10 +75,10 @@ struct ComparisonControlsView: View {
         }
     }
 
-    /// Pozun anına göre konum: "−1.20 sn", "Pozun anı", "+0.43 sn".
+    /// Pozun anına göre konum: "−1.20 sn", "0.00 sn", "+0.43 sn".
     private var relativeTimeText: String {
         let time = manager.time
-        if abs(time) < 0.005 { return "Pozun anı" }
+        if abs(time) < 0.005 { return "0.00 sn" }
         let sign = time > 0 ? "+" : "−"
         return "\(sign)\(String(format: "%.2f", abs(time))) sn"
     }

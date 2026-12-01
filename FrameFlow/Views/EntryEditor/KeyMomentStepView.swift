@@ -120,7 +120,7 @@ struct KeyMomentStepView: View {
                 Text(title).font(.caption)
                 Text(value?.timecode ?? "—")
                     .font(.caption2.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.primary)
             }
             .frame(width: 72)
         }

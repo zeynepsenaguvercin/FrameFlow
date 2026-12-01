@@ -33,8 +33,12 @@ struct EntryEditorView: View {
     private var content: some View {
         switch viewModel.step {
         case .importing:
-            ProgressView("Video hazırlanıyor…")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            VStack(spacing: 24) {
+                ProgressView("Video hazırlanıyor…")
+                PhotoPrivacyNote()
+                    .padding(.horizontal, 32)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .failed(let message):
             ContentUnavailableView(
                 "Video açılamadı",

@@ -42,8 +42,10 @@ Akış: **Hareketlerim → Hareket detayı → (Yeni deneme | Karşılaştır)**
 - [x] 4.6 Deneme çifti seçimi (varsayılan: ilk ve son)
 
 ## Faz 5 – Cila
-- [ ] 5.1 Koyu / açık mod kontrolü, boş durumlar, animasyonlar
-- [ ] 5.2 Gerçek cihazda uçtan uca test
+- [x] 5.1 Koyu / açık mod kontrolü (video kutusu kenarları, hız düğmesi, işaret süreleri kontrastı), Türkçe tarih biçimleri
+- [x] 5.3 PhotosPicker `preferredItemEncoding: .current`: gerçek cihazda içe aktarmada gereksiz dönüştürme yok
+- [x] 5.2 Gerçek cihazda uçtan uca test
+- [x] 5.4 Galeri gizlilik notu (PhotosPicker neden izin istemiyor)
 
 ---
 

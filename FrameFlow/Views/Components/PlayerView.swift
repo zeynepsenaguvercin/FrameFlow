@@ -20,8 +20,15 @@ struct PlayerView: UIViewRepresentable {
         let view = PlayerUIView()
         view.playerLayer.player = player
         view.playerLayer.videoGravity = .resizeAspect
-        view.backgroundColor = isTransparent ? .clear : .black
+        view.backgroundColor = isTransparent ? .clear : Self.letterboxColor
         return view
+    }
+
+    /// Videonun kenar boşluğu rengi. Açık modda klasik siyah; koyu modda siyah ekranla
+    /// birleşip kutunun sınırı kaybolmasın diye çok koyu gri. `UIColor` kapanışı,
+    /// görünüm değişince (açık/koyu) rengi kendiliğinden yeniden hesaplar.
+    private static let letterboxColor = UIColor { traits in
+        traits.userInterfaceStyle == .dark ? UIColor(white: 0.13, alpha: 1) : .black
     }
 
     func updateUIView(_ uiView: PlayerUIView, context: Context) {

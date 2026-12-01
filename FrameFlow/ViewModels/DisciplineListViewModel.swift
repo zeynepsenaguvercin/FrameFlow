@@ -83,7 +83,8 @@ final class DisciplineListViewModel {
         let count = discipline.skills.count
         guard count > 0 else { return "Henüz hareket yok" }
         guard let last = discipline.lastPracticeDate else { return "\(count) hareket" }
-        return "\(count) hareket · son deneme \(last.formatted(.relative(presentation: .named)))"
+        // Kısaltılmış birimler ("13 dk. önce") satırın tek satıra sığmasına yardım eder.
+        return "\(count) hareket · \(last.formatted(.relative(presentation: .named, unitsStyle: .abbreviated)))"
     }
 
     func deletionMessage(for discipline: Discipline) -> String {
