@@ -22,6 +22,12 @@ nonisolated struct StoredVideoFiles: Sendable {
     let thumbnailFileName: String?
 }
 
+/// Uygulamanın videolar için kullandığı disk alanı.
+nonisolated struct StorageUsage: Sendable {
+    let bytes: Int64
+    let videoCount: Int
+}
+
 nonisolated enum VideoStorageError: LocalizedError {
     case invalidDuration
 
@@ -160,6 +166,29 @@ nonisolated struct VideoStorageService: Sendable {
         for file in files {
             deleteFiles(videoFileName: file.videoFileName, thumbnailFileName: file.thumbnailFileName)
         }
+    }
+
+    // MARK: - Depolama
+
+    /// Video ve küçük resim klasörlerinin toplam boyutu. Klasördeki dosyaları tek tek
+    /// gezdiği için arka planda (`@concurrent`) çalışır.
+    @concurrent
+    func storageUsage() async -> StorageUsage {
+        let videos = folderSize(videosDirectory)
+        let thumbnails = folderSize(thumbnailsDirectory)
+        return StorageUsage(bytes: videos.bytes + thumbnails.bytes, videoCount: videos.count)
+    }
+
+    private func folderSize(_ directory: URL) -> (bytes: Int64, count: Int) {
+        guard let urls = try? fileManager.contentsOfDirectory(
+            at: directory,
+            includingPropertiesForKeys: [.fileSizeKey]
+        ) else { return (0, 0) }
+
+        let bytes = urls.reduce(Int64(0)) { total, url in
+            total + Int64((try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+        }
+        return (bytes, urls.count)
     }
 
     // MARK: - Yardımcılar

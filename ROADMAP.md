@@ -1,8 +1,9 @@
 # FrameFlow – Yol Haritası
 
-Hedef: Önce **ana iskelet** (3 ekran, 2 ana iş). Her adım tek başına derlenebilir ve commit'lenebilir olmalı.
+Hedef: Önce **ana iskelet** (2 ana iş: deneme ekle, karşılaştır). Her adım tek başına derlenebilir ve commit'lenebilir olmalı.
 
-Akış: **Hareketlerim → Hareket detayı → (Yeni deneme | Karşılaştır)**
+Sekmeler: **Ana Sayfa · Branşlarım · Ayarlar**
+Akış: **Branşlarım → Hareketler → Hareket detayı → (Yeni deneme | Karşılaştır)**
 
 ---
 
@@ -47,6 +48,13 @@ Akış: **Hareketlerim → Hareket detayı → (Yeni deneme | Karşılaştır)**
 - [x] 5.2 Gerçek cihazda uçtan uca test
 - [x] 5.4 Galeri gizlilik notu (PhotosPicker neden izin istemiyor)
 
+## Faz 6 – Uygulama kabuğu, içerik ve dil
+- [x] 6.1 Alt sekme çubuğu: Ana Sayfa · Branşlarım · Ayarlar
+- [x] 6.2 Ayarlar: görünüm (Sistem/Açık/Koyu), depolama kullanımı, gizlilik, sürüm
+- [x] 6.3 Ana Sayfa: kaldığın yerden devam, bu hafta, son gelişimin, ilk kullanım karşılaması
+- [ ] 6.4 Hazır içerik: 8 branş, her birinde 8–15 hareket (TR + EN adlarıyla)
+- [ ] 6.5 TR / EN dil desteği (String Catalog, Ayarlar'da sistem dil ayarına kısayol)
+
 ---
 
 ## Sonraya (aklımızda dursun, ihtiyaç olursa)
@@ -60,4 +68,4 @@ Akış: **Hareketlerim → Hareket detayı → (Yeni deneme | Karşılaştır)**
 - Uygulama içi kamera (onion skin + geri sayım)
 - Swift Charts ile ilerleme ekranı
 - Live Activities
-- Diğer alanlar için hazır paketler (pilates, buz pateni, esneklik, dans…)
+- 4. sekme: İlerleme (grafikler)

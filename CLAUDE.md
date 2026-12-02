@@ -5,7 +5,9 @@ FrameFlow, hareket çalışması yapanların (ilk hedef: **yoga**) antrenman vid
 Yapılacaklar ve ertelenen özellikler: [ROADMAP.md](ROADMAP.md)
 
 ## Ürün ilkesi: sadelik
-- Gezinme: **Branşlarım** (ana sayfa) → **Hareketler** → **Hareket detayı** → **Karşılaştırma**. Kullanıcı birden fazla branşı (örn. Yoga + Buz pateni) birlikte çalışabilir.
+- Alt sekmeler: **Ana Sayfa** (kaldığın yerden devam, bu hafta, son gelişimin) · **Branşlarım** · **Ayarlar**. Her sekmenin kendi `NavigationStack`'i var.
+- Gezinme: **Branşlarım** → **Hareketler** → **Hareket detayı** → **Karşılaştırma**. Kullanıcı birden fazla branşı (örn. Yoga + Buz pateni) birlikte çalışabilir.
+- Ana sayfa yeni veri saklamaz; her şeyi mevcut denemelerden hesaplar (`HomeSummary`).
 - **2 ana iş**: deneme ekle, karşılaştır.
 - Ayar yerine **akıllı varsayılan** (örn. karşılaştırmada ilk ve son deneme otomatik seçili; kırpılan aralık otomatik döngü).
 - ROADMAP'teki "Sonraya" listesinde olmayan bir özelliği kullanıcı istemeden ekleme.
