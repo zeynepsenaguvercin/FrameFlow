@@ -25,7 +25,7 @@ struct SkillDetailView: View {
                 entryList
             }
         }
-        .navigationTitle(skill.name)
+        .navigationTitle(skill.displayName)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -71,9 +71,9 @@ struct SkillDetailView: View {
 
     private var entryList: some View {
         List {
-            if !skill.targetNote.isEmpty {
+            if !skill.displayTargetNote.isEmpty {
                 Section("Hedef") {
-                    Label(skill.targetNote, systemImage: "scope")
+                    Label(skill.displayTargetNote, systemImage: "scope")
                 }
             }
 
@@ -103,9 +103,9 @@ struct SkillDetailView: View {
         ContentUnavailableView {
             Label("Henüz deneme yok", systemImage: "video.badge.plus")
         } description: {
-            Text(skill.targetNote.isEmpty
+            Text(skill.displayTargetNote.isEmpty
                  ? "Galeriden bir antrenman videosu seçerek ilk denemeni ekle."
-                 : skill.targetNote)
+                 : skill.displayTargetNote)
         }
     }
 

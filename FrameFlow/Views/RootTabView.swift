@@ -18,6 +18,7 @@ enum AppTab: Hashable {
 /// Her sekmenin kendi `NavigationStack`'i var. Böylece bir sekmede derine inip
 /// başka sekmeye geçtiğinde, geri döndüğünde kaldığın sayfa korunur.
 struct RootTabView: View {
+    @Environment(\.modelContext) private var modelContext
     @State private var selectedTab: AppTab = .home
 
     /// `@AppStorage`: küçük bir tercihi `UserDefaults`'ta saklar ve değişince
@@ -40,6 +41,8 @@ struct RootTabView: View {
         }
         // `nil` = sistemi takip et.
         .preferredColorScheme(appearance.colorScheme)
+        // Eski kayıtları hazır içerik kataloğuyla eşleştir (zaten eşleşmişse hiçbir şey yapmaz).
+        .task { PresetMigration.run(in: modelContext) }
     }
 }
 

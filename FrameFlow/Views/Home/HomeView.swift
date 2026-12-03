@@ -82,7 +82,7 @@ struct HomeView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(skill.name)
+                        Text(skill.displayName)
                             .font(.title3.weight(.semibold))
                             .foregroundStyle(.primary)
                         Text(subtitle(for: skill, lastDate: lastDate))
@@ -124,7 +124,7 @@ struct HomeView: View {
     }
 
     private func subtitle(for skill: Skill, lastDate: Date?) -> String {
-        let discipline = skill.discipline?.name ?? ""
+        let discipline = skill.discipline?.displayName ?? ""
         guard let lastDate else { return discipline }
         let relative = lastDate.formatted(.relative(presentation: .named, unitsStyle: .abbreviated))
         return discipline.isEmpty ? relative : "\(discipline) · \(relative)"
@@ -157,7 +157,7 @@ private struct ProgressCard: View {
                 HStack {
                     CardHeader(title: "Son gelişimin")
                     Spacer()
-                    Text(skill.name)
+                    Text(skill.displayName)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }

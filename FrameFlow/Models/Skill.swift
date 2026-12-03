@@ -10,9 +10,14 @@ import SwiftData
 @Model
 final class Skill {
     var id: UUID = UUID()
+    /// Kullanıcının verdiği ad. Hazır bir harekette boş bırakılır: o zaman ad,
+    /// katalogdan o anki dilde gelir (`displayName`). Kullanıcı adı değiştirince dolar.
     var name: String = ""
+    /// Hazır hareketin kalıcı anahtarı (örn. "yoga.downwardDog"). Kendi hareketinde `nil`.
+    var presetKey: String?
     /// Kalıcı olarak saklanan ham değer. Kod içinde `status` kullanılır.
     var statusRaw: String = SkillStatus.learning.rawValue
+    /// `name` ile aynı mantık: boşsa hazır hareketin ipucu gösterilir.
     var targetNote: String = ""
     var createdAt: Date = Date.now
 
@@ -27,15 +32,30 @@ final class Skill {
 
     init(
         name: String,
+        presetKey: String? = nil,
         status: SkillStatus = .learning,
         targetNote: String = "",
         createdAt: Date = .now
     ) {
         self.id = UUID()
         self.name = name
+        self.presetKey = presetKey
         self.statusRaw = status.rawValue
         self.targetNote = targetNote
         self.createdAt = createdAt
+    }
+
+    /// Hazır hareket tanımı (kullanıcının kendi hareketinde `nil`).
+    var preset: PresetMove? { PresetCatalog.move(forKey: presetKey) }
+
+    /// Ekranda gösterilecek ad: kullanıcı bir ad verdiyse o, yoksa katalogdan o anki dilde.
+    var displayName: String {
+        name.isEmpty ? (preset?.name.resolved ?? "") : name
+    }
+
+    /// Ekranda gösterilecek hedef notu (aynı mantık).
+    var displayTargetNote: String {
+        targetNote.isEmpty ? (preset?.note.resolved ?? "") : targetNote
     }
 
     /// Hesaplanan (computed) özellik: veritabanına yazılmaz, `statusRaw`'ı sarmalar.

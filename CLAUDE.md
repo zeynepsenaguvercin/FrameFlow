@@ -22,8 +22,10 @@ Yapılacaklar ve ertelenen özellikler: [ROADMAP.md](ROADMAP.md)
 - Arayüz: Apple HIG, koyu/açık mod, SF Symbols, sade animasyonlar. Kullanıcıya görünen metinler Türkçe.
 
 ## Veri katmanı (SwiftData)
-- `Discipline` (branş): id, name, symbolName (SF Symbol), createdAt, `@Relationship(deleteRule: .cascade) var skills: [Skill]`. Hazır branşlar `DisciplinePreset`'te (veritabanı modeli değil); hazır hareket paketi branş adıyla eşleşir (`StarterPack`).
-- `Skill`: id, name, statusRaw (`SkillStatus`: Öğreniliyor / Geliştiriliyor / Ustalaşıldı, kodda `status` ile), targetNote, createdAt, discipline: `Discipline?`, `@Relationship(deleteRule: .cascade) var entries: [PracticeEntry]`
+- `Discipline` (branş): id, name, presetKey?, symbolName (SF Symbol), createdAt, `@Relationship(deleteRule: .cascade) var skills: [Skill]`
+- `Skill`: id, name, presetKey?, statusRaw (`SkillStatus`: Öğreniliyor / Geliştiriliyor / Ustalaşıldı, kodda `status` ile), targetNote, createdAt, discipline: `Discipline?`, `@Relationship(deleteRule: .cascade) var entries: [PracticeEntry]`
+- **Hazır içerik** `Models/PresetCatalog.swift`'te (veritabanı modeli değil): 8 branş ve hareketleri, her metin TR + EN (`LocalizedText`). Hazır kayıtta `presetKey` dolu ve `name`/`targetNote` **boş** tutulur; ekranda her zaman `displayName` / `displayTargetNote` kullanılır, böylece dil değişince çeviri gelir. Kullanıcı adı değiştirirse `name` dolar ve çevrilmez. `presetKey` değerleri kalıcıdır, asla değiştirilmez.
+- `PresetMigration`: anahtarsız eski kayıtları açılışta katalogla eşleştirir (tekrar çalışması zararsız).
 - Silme sırası: önce dosya adlarını topla (`storedFiles`) → veritabanından sil ve `save()` → başarılıysa diskteki dosyaları sil.
 - `PracticeEntry`: id, date, rating (1–5), note, videoFileName, thumbnailFileName, duration, keyMomentSeconds?, trimStart?, trimEnd?, skill: `Skill?`
 

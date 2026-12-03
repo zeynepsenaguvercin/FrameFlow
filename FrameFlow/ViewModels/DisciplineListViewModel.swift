@@ -6,6 +6,12 @@
 import SwiftUI
 import SwiftData
 
+/// "Branş ekle" ekranındaki seçim: hazır bir branş ya da kullanıcının yazdığı bir ad.
+enum DisciplineChoice {
+    case preset(DisciplinePreset)
+    case custom(String)
+}
+
 /// "Branşlarım" ana sayfasının mantığı ve ekran durumu.
 @Observable
 final class DisciplineListViewModel {
@@ -35,13 +41,25 @@ final class DisciplineListViewModel {
 
     // MARK: - Ekleme
 
-    /// Seçilen branşı ekler ve sayfasını açar. Aynı isimde branş varsa onu açar.
-    func add(_ preset: DisciplinePreset, existing disciplines: [Discipline], into context: ModelContext) {
-        if let existing = disciplines.first(where: { $0.name.caseInsensitiveCompare(preset.name) == .orderedSame }) {
-            path.append(existing)
-            return
+    /// Seçilen branşı ekler ve sayfasını açar. Zaten varsa onu açar.
+    func add(_ choice: DisciplineChoice, existing disciplines: [Discipline], into context: ModelContext) {
+        let discipline: Discipline
+        switch choice {
+        case .preset(let preset):
+            if let existing = disciplines.first(where: { $0.presetKey == preset.key }) {
+                path.append(existing)
+                return
+            }
+            // Ad boş: o anki dilde katalogdan gelecek.
+            discipline = Discipline(name: "", symbolName: preset.symbolName, presetKey: preset.key)
+
+        case .custom(let name):
+            if let existing = disciplines.first(where: { $0.displayName.caseInsensitiveCompare(name) == .orderedSame }) {
+                path.append(existing)
+                return
+            }
+            discipline = Discipline(name: name, symbolName: DisciplinePreset.customSymbolName)
         }
-        let discipline = Discipline(name: preset.name, symbolName: preset.symbolName)
         context.insert(discipline)
         path.append(discipline)
     }
@@ -49,14 +67,15 @@ final class DisciplineListViewModel {
     // MARK: - Yeniden adlandırma
 
     func startRenaming(_ discipline: Discipline) {
-        renameText = discipline.name
+        renameText = discipline.displayName
         disciplineBeingRenamed = discipline
     }
 
     func commitRename() {
         let trimmed = renameText.trimmingCharacters(in: .whitespacesAndNewlines)
         if let discipline = disciplineBeingRenamed, !trimmed.isEmpty {
-            discipline.name = trimmed
+            // Hazır adla aynıysa boş bırak: dil değişince çevirisi gelmeye devam etsin.
+            discipline.name = discipline.preset?.name.matches(trimmed) == true ? "" : trimmed
         }
         disciplineBeingRenamed = nil
     }
@@ -89,7 +108,7 @@ final class DisciplineListViewModel {
 
     func deletionMessage(for discipline: Discipline) -> String {
         let count = discipline.skills.count
-        guard count > 0 else { return "\"\(discipline.name)\" silinecek." }
-        return "\"\(discipline.name)\" ve içindeki \(count) hareket, tüm denemeleri ve videolarıyla birlikte kalıcı olarak silinecek."
+        guard count > 0 else { return "\"\(discipline.displayName)\" silinecek." }
+        return "\"\(discipline.displayName)\" ve içindeki \(count) hareket, tüm denemeleri ve videolarıyla birlikte kalıcı olarak silinecek."
     }
 }

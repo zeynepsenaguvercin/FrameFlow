@@ -27,7 +27,7 @@ enum SampleData {
 
     /// Preview'larda kullanılacak örnek "Yoga" branşı.
     static var yoga: Discipline {
-        let descriptor = FetchDescriptor<Discipline>(predicate: #Predicate { $0.name == "Yoga" })
+        let descriptor = FetchDescriptor<Discipline>(predicate: #Predicate { $0.presetKey == "yoga" })
         guard let yoga = try? container.mainContext.fetch(descriptor).first else {
             fatalError("Örnek Yoga branşı bulunamadı.")
         }
@@ -35,19 +35,21 @@ enum SampleData {
     }
 
     private static func insertSamples(into context: ModelContext) {
-        let yoga = Discipline(name: "Yoga", symbolName: "figure.yoga")
-        let skating = Discipline(name: "Buz pateni", symbolName: "figure.ice.skating")
+        // Hazır branş ve hareketlerde ad boş: o anki dilde katalogdan gelir.
+        let yoga = Discipline(name: "", symbolName: "figure.yoga", presetKey: "yoga")
+        let skating = Discipline(name: "", symbolName: "figure.ice.skating", presetKey: "iceSkating")
         context.insert(yoga)
         context.insert(skating)
 
         let downwardDog = Skill(
-            name: "Aşağı Bakan Köpek",
+            name: "",
+            presetKey: "yoga.downwardDog",
             status: .improving,
-            targetNote: "Topuklar yere değsin, sırt düz kalsın."
+            targetNote: "Topuklar yere değsin, sırt düz kalsın."   // Kullanıcının kendi notu.
         )
-        let crow = Skill(name: "Karga Duruşu", status: .learning)
-        let warrior = Skill(name: "Savaşçı II", status: .mastered)
-        let spin = Skill(name: "Dik Pirouette", status: .learning)
+        let crow = Skill(name: "", presetKey: "yoga.crow", status: .learning)
+        let warrior = Skill(name: "", presetKey: "yoga.warrior2", status: .mastered)
+        let spin = Skill(name: "", presetKey: "iceSkating.uprightSpin", status: .learning)
 
         for skill in [downwardDog, crow, warrior, spin] {
             context.insert(skill)

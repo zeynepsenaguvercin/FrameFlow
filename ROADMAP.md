@@ -52,7 +52,7 @@ Akış: **Branşlarım → Hareketler → Hareket detayı → (Yeni deneme | Kar
 - [x] 6.1 Alt sekme çubuğu: Ana Sayfa · Branşlarım · Ayarlar
 - [x] 6.2 Ayarlar: görünüm (Sistem/Açık/Koyu), depolama kullanımı, gizlilik, sürüm
 - [x] 6.3 Ana Sayfa: kaldığın yerden devam, bu hafta, son gelişimin, ilk kullanım karşılaması
-- [ ] 6.4 Hazır içerik: 8 branş, her birinde 8–15 hareket (TR + EN adlarıyla)
+- [x] 6.4 Hazır içerik: 8 branş, 80 hareket (TR + EN), dil değişince çevrilen adlar, eski kayıtların taşınması
 - [ ] 6.5 TR / EN dil desteği (String Catalog, Ayarlar'da sistem dil ayarına kısayol)
 
 ---

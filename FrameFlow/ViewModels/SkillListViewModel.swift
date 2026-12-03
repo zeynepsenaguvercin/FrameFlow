@@ -41,22 +41,29 @@ final class SkillListViewModel {
 
     // MARK: - Hazır paket
 
-    /// Branşın adına uyan hazır paket (örn. "Yoga" → 8 poz).
-    func starterPack(for discipline: Discipline) -> StarterPack? {
-        DisciplinePreset.matching(name: discipline.name)?.starterPack
+    /// Branşın hazır hareketleri (kullanıcının kendi branşında boş).
+    func presetMoves(for discipline: Discipline) -> [PresetMove] {
+        discipline.preset?.moves ?? []
     }
 
-    /// Paketteki hareketleri branşa ekler; aynı isimde hareket zaten varsa atlar.
-    func loadStarterPack(_ pack: StarterPack, into discipline: Discipline, context: ModelContext) {
-        let existingNames = Set(discipline.skills.map { $0.name.lowercased() })
+    /// Branşta henüz bulunmayan hazır hareketler.
+    func missingPresetMoves(for discipline: Discipline) -> [PresetMove] {
+        let existingKeys = Set(discipline.skills.compactMap(\.presetKey))
+        return presetMoves(for: discipline).filter { !existingKeys.contains($0.key) }
+    }
+
+    /// Hazır hareketleri branşa ekler; zaten eklenmiş olanları (aynı anahtar) atlar.
+    func loadPresetMoves(_ moves: [PresetMove], into discipline: Discipline, context: ModelContext) {
+        let existingKeys = Set(discipline.skills.compactMap(\.presetKey))
         let start = Date.now
 
-        for (index, move) in pack.moves.enumerated() where !existingNames.contains(move.name.lowercased()) {
+        for (index, move) in moves.enumerated() where !existingKeys.contains(move.key) {
             // Liste `createdAt`'e göre sıralı; paketteki sıranın korunması için
             // her harekete birkaç milisaniye farklı bir zaman veriyoruz.
+            // Ad ve not boş: o anki dilde katalogdan gelecekler.
             let skill = Skill(
-                name: move.name,
-                targetNote: move.targetNote,
+                name: "",
+                presetKey: move.key,
                 createdAt: start.addingTimeInterval(Double(index) * 0.001)
             )
             context.insert(skill)
@@ -88,7 +95,7 @@ final class SkillListViewModel {
 
     func deletionMessage(for skill: Skill) -> String {
         let count = skill.entries.count
-        guard count > 0 else { return "\"\(skill.name)\" silinecek." }
-        return "\"\(skill.name)\" ve \(count) denemesi videolarıyla birlikte kalıcı olarak silinecek."
+        guard count > 0 else { return "\"\(skill.displayName)\" silinecek." }
+        return "\"\(skill.displayName)\" ve \(count) denemesi videolarıyla birlikte kalıcı olarak silinecek."
     }
 }

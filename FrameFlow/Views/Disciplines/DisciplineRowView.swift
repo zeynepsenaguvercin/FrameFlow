@@ -19,7 +19,7 @@ struct DisciplineRowView: View {
                 .background(.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(discipline.name)
+                Text(discipline.displayName)
                     .font(.headline)
                 Text(summary)
                     .font(.subheadline)

@@ -18,7 +18,7 @@ struct SkillRowView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(skill.name)
+                Text(skill.displayName)
                     .font(.headline)
                 Text(summary)
                     .font(.subheadline)

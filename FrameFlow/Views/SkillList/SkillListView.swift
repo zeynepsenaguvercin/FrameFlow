@@ -25,13 +25,31 @@ struct SkillListView: View {
                 skillList
             }
         }
-        .navigationTitle(discipline.name)
+        .navigationTitle(discipline.displayName)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button {
-                    viewModel.formMode = .new(discipline)
-                } label: {
-                    Label("Hareket ekle", systemImage: "plus")
+                let missing = viewModel.missingPresetMoves(for: discipline)
+                if missing.isEmpty || skills.isEmpty {
+                    Button {
+                        viewModel.formMode = .new(discipline)
+                    } label: {
+                        Label("Hareket ekle", systemImage: "plus")
+                    }
+                } else {
+                    // Katalogda bu branşa yeni hazır hareketler eklendiyse (ya da bazıları
+                    // silindiyse) onları tek dokunuşla geri getirme seçeneği.
+                    Menu {
+                        Button("Yeni hareket", systemImage: "square.and.pencil") {
+                            viewModel.formMode = .new(discipline)
+                        }
+                        Button("Hazır hareketleri ekle (\(missing.count))", systemImage: "sparkles") {
+                            withAnimation {
+                                viewModel.loadPresetMoves(missing, into: discipline, context: modelContext)
+                            }
+                        }
+                    } label: {
+                        Label("Hareket ekle", systemImage: "plus")
+                    }
                 }
             }
         }
@@ -85,10 +103,11 @@ struct SkillListView: View {
         } description: {
             Text("Çalıştığın hareketleri ekle; her birinin denemelerini ayrı takip et.")
         } actions: {
-            if let pack = viewModel.starterPack(for: discipline) {
-                Button("Hazır \(pack.moves.count) hareketle başla") {
+            let presetMoves = viewModel.presetMoves(for: discipline)
+            if !presetMoves.isEmpty {
+                Button("Hazır \(presetMoves.count) hareketle başla") {
                     withAnimation {
-                        viewModel.loadStarterPack(pack, into: discipline, context: modelContext)
+                        viewModel.loadPresetMoves(presetMoves, into: discipline, context: modelContext)
                     }
                 }
                 .buttonStyle(.borderedProminent)

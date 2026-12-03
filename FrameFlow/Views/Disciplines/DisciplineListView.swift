@@ -40,8 +40,11 @@ struct DisciplineListView: View {
                 SkillDetailView(skill: skill)
             }
             .sheet(isPresented: $viewModel.isAddingDiscipline) {
-                DisciplineFormView(existingNames: disciplines.map(\.name)) { preset in
-                    viewModel.add(preset, existing: disciplines, into: modelContext)
+                DisciplineFormView(
+                    existingPresetKeys: Set(disciplines.compactMap(\.presetKey)),
+                    existingNames: disciplines.map(\.displayName)
+                ) { choice in
+                    viewModel.add(choice, existing: disciplines, into: modelContext)
                 }
             }
             .confirmationDialog(
