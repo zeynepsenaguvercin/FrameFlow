@@ -8,34 +8,32 @@ import SwiftUI
 /// Ayarlar sekmesi.
 struct SettingsView: View {
     @AppStorage(AppAppearance.storageKey) private var appearance: AppAppearance = .system
+    @AppStorage(AppLanguageOption.storageKey) private var language: AppLanguageOption = .system
     @State private var viewModel = SettingsViewModel()
-    @Environment(\.openURL) private var openURL
+    @State private var isShowingRestartNote = false
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    // Uygulama içinde ayrı bir dil menüsü yerine iOS'un uygulama başına dil
-                    // ayarını açıyoruz (Ayarlar → FrameFlow → Dil). Apple'ın önerdiği yol bu:
-                    // dil değişince iOS uygulamayı o dille yeniden başlatır.
-                    Button {
-                        if let url = URL(string: UIApplication.openSettingsURLString) {
-                            openURL(url)
+                    Picker(selection: $language) {
+                        ForEach(AppLanguageOption.allCases) { option in
+                            if option.isSystem {
+                                Text("Sistem").tag(option)
+                            } else {
+                                // Dil adları çevrilmez: "English" her arayüzde "English".
+                                Text(verbatim: option.nativeName).tag(option)
+                            }
                         }
                     } label: {
-                        LabeledContent {
-                            HStack(spacing: 4) {
-                                Text(viewModel.languageName)
-                                Image(systemName: "arrow.up.forward.app")
-                                    .font(.footnote)
-                            }
-                        } label: {
-                            Label("Dil", systemImage: "globe")
-                        }
+                        Label("Dil", systemImage: "globe")
                     }
-                    .tint(.primary)
+                    .onChange(of: language) { _, newValue in
+                        newValue.apply()
+                        isShowingRestartNote = true
+                    }
                 } footer: {
-                    Text("Dili değiştirmek için iOS Ayarlar'da FrameFlow'un Dil seçeneğini kullan.")
+                    Text("Yeni dil, uygulamayı kapatıp yeniden açınca geçerli olur.")
                 }
 
                 Section("Görünüm") {
@@ -76,6 +74,12 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Ayarlar")
+            // iOS çalışan bir uygulamanın dilini anında değiştirmez; kullanıcıya söylüyoruz.
+            .alert("Uygulamayı yeniden aç", isPresented: $isShowingRestartNote) {
+                Button("Tamam", role: .cancel) {}
+            } message: {
+                Text("Yeni dili görmek için uygulamayı kapatıp yeniden aç.")
+            }
             // Sekmeye her geçişte yeniden çalışır: yeni eklenen videolar da sayılır.
             .task { await viewModel.loadStorageUsage() }
         }

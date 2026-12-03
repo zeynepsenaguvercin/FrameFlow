@@ -25,13 +25,6 @@ final class SettingsViewModel {
         storageText = "\(videos) · \(size)"
     }
 
-    /// Uygulamanın o an kullandığı dilin kendi dilindeki adı, örn. "Türkçe" / "English".
-    var languageName: String {
-        let code = Bundle.main.preferredLocalizations.first ?? "tr"
-        let locale = Locale(identifier: code)
-        return locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
-    }
-
     /// Info.plist'teki sürüm ve derleme numarası, örn. "1.0 (1)".
     var versionText: String {
         let info = Bundle.main.infoDictionary

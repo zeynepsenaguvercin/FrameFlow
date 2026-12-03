@@ -721,22 +721,6 @@
         }
       }
     },
-    "Dili değiştirmek için iOS Ayarlar'da FrameFlow'un Dil seçeneğini kullan.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To change the language, use the Language option for FrameFlow in iOS Settings."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dili değiştirmek için iOS Ayarlar'da FrameFlow'un Dil seçeneğini kullan."
-          }
-        }
-      }
-    },
     "Durdur": {
       "localizations": {
         "en": {
@@ -1569,6 +1553,22 @@
         }
       }
     },
+    "Tamam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
+          }
+        }
+      }
+    },
     "Tarih": {
       "localizations": {
         "en": {
@@ -1613,6 +1613,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ustalaşıldı"
+          }
+        }
+      }
+    },
+    "Uygulamayı yeniden aç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen the app"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamayı yeniden aç"
           }
         }
       }
@@ -1773,6 +1789,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni deneme"
+          }
+        }
+      }
+    },
+    "Yeni dil, uygulamayı kapatıp yeniden açınca geçerli olur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The new language takes effect after you close and reopen the app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni dil, uygulamayı kapatıp yeniden açınca geçerli olur."
+          }
+        }
+      }
+    },
+    "Yeni dili görmek için uygulamayı kapatıp yeniden aç.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close and reopen the app to see the new language."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni dili görmek için uygulamayı kapatıp yeniden aç."
           }
         }
       }
