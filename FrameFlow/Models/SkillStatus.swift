@@ -21,9 +21,9 @@ nonisolated enum SkillStatus: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .learning: "Öğreniliyor"
-        case .improving: "Geliştiriliyor"
-        case .mastered: "Ustalaşıldı"
+        case .learning: String(localized: "Öğreniliyor")
+        case .improving: String(localized: "Geliştiriliyor")
+        case .mastered: String(localized: "Ustalaşıldı")
         }
     }
 

@@ -92,9 +92,9 @@ final class EntryEditorViewModel {
 
     var title: String {
         switch step {
-        case .importing, .failed: "Yeni deneme"
-        case .marking: "Pozun anı"
-        case .details: isNew ? "Yeni deneme" : "Denemeyi düzenle"
+        case .importing, .failed: String(localized: "Yeni deneme")
+        case .marking: String(localized: "Pozun anı")
+        case .details: isNew ? String(localized: "Yeni deneme") : String(localized: "Denemeyi düzenle")
         }
     }
 
@@ -111,7 +111,7 @@ final class EntryEditorViewModel {
         case .new(_, let item):
             do {
                 guard let movie = try await item.loadTransferable(type: PickedMovie.self) else {
-                    step = .failed("Seçilen video okunamadı.")
+                    step = .failed(String(localized: "Seçilen video okunamadı."))
                     return
                 }
                 let imported = try await storage.importVideo(movingFrom: movie.url)

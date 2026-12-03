@@ -31,7 +31,7 @@ struct PrivacyInfoView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func privacyRow(title: String, detail: String, systemImage: String) -> some View {
+    private func privacyRow(title: LocalizedStringKey, detail: LocalizedStringKey, systemImage: String) -> some View {
         Label {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.headline)

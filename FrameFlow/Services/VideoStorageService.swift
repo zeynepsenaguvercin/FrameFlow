@@ -33,7 +33,7 @@ nonisolated enum VideoStorageError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidDuration: "Video süresi okunamadı."
+        case .invalidDuration: String(localized: "Video süresi okunamadı.")
         }
     }
 }

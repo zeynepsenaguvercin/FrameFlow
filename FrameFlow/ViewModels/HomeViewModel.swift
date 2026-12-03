@@ -56,10 +56,10 @@ final class HomeViewModel {
     /// Saate göre selamlama.
     func greeting(at date: Date = .now, calendar: Calendar = .current) -> String {
         switch calendar.component(.hour, from: date) {
-        case 5..<12: "Günaydın"
-        case 12..<18: "İyi günler"
-        case 18..<23: "İyi akşamlar"
-        default: "İyi geceler"
+        case 5..<12: String(localized: "Günaydın")
+        case 12..<18: String(localized: "İyi günler")
+        case 18..<23: String(localized: "İyi akşamlar")
+        default: String(localized: "İyi geceler")
         }
     }
 }

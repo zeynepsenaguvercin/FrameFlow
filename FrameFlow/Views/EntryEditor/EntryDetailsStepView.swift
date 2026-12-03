@@ -28,7 +28,7 @@ struct EntryDetailsStepView: View {
             }
 
             Section {
-                LabeledContent("Pozun anı", value: viewModel.keyMoment?.timecode ?? "İşaretlenmedi")
+                LabeledContent("Pozun anı", value: viewModel.keyMoment?.timecode ?? String(localized: "İşaretlenmedi"))
                 LabeledContent("Aralık", value: rangeText)
             } footer: {
                 Text("Değiştirmek için Geri'ye dokun.")
@@ -37,7 +37,7 @@ struct EntryDetailsStepView: View {
     }
 
     private var rangeText: String {
-        guard viewModel.trimStart != nil || viewModel.trimEnd != nil else { return "Tüm video" }
+        guard viewModel.trimStart != nil || viewModel.trimEnd != nil else { return String(localized: "Tüm video") }
         let start = viewModel.trimStart ?? 0
         let end = viewModel.trimEnd ?? viewModel.duration
         return "\(start.timecode) – \(end.timecode)"

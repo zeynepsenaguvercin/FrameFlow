@@ -103,9 +103,13 @@ struct SkillDetailView: View {
         ContentUnavailableView {
             Label("Henüz deneme yok", systemImage: "video.badge.plus")
         } description: {
-            Text(skill.displayTargetNote.isEmpty
-                 ? "Galeriden bir antrenman videosu seçerek ilk denemeni ekle."
-                 : skill.displayTargetNote)
+            // Üçlü operatör (?:) iki düz metni `String` yapar ve çeviri kaybolur;
+            // bu yüzden iki ayrı `Text` kullanıyoruz.
+            if skill.displayTargetNote.isEmpty {
+                Text("Galeriden bir antrenman videosu seçerek ilk denemeni ekle.")
+            } else {
+                Text(skill.displayTargetNote)
+            }
         }
     }
 

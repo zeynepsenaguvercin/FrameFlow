@@ -95,7 +95,7 @@ final class SkillListViewModel {
 
     func deletionMessage(for skill: Skill) -> String {
         let count = skill.entries.count
-        guard count > 0 else { return "\"\(skill.displayName)\" silinecek." }
-        return "\"\(skill.displayName)\" ve \(count) denemesi videolarıyla birlikte kalıcı olarak silinecek."
+        guard count > 0 else { return String(localized: "\"\(skill.displayName)\" silinecek.") }
+        return String(localized: "\"\(skill.displayName)\" ve \(count) denemesi videolarıyla birlikte kalıcı olarak silinecek.")
     }
 }

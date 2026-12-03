@@ -16,8 +16,8 @@ final class ComparisonViewModel {
 
         var title: String {
             switch self {
-            case .split: "Bölünmüş"
-            case .ghost: "Hayalet"
+            case .split: String(localized: "Bölünmüş")
+            case .ghost: String(localized: "Hayalet")
             }
         }
     }

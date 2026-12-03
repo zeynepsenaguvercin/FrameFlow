@@ -51,7 +51,7 @@ struct ComparisonControlsView: View {
                         .font(.title)
                         .frame(width: 44, height: 44)
                 }
-                .accessibilityLabel(manager.isPlaying ? "Durdur" : "Oynat")
+                .accessibilityLabel(manager.isPlaying ? Text("Durdur") : Text("Oynat"))
 
                 Button {
                     manager.step(frames: 1)
@@ -78,9 +78,15 @@ struct ComparisonControlsView: View {
     /// Pozun anına göre konum: "−1.20 sn", "0.00 sn", "+0.43 sn".
     private var relativeTimeText: String {
         let time = manager.time
-        if abs(time) < 0.005 { return "0.00 sn" }
-        let sign = time > 0 ? "+" : "−"
-        return "\(sign)\(String(format: "%.2f", abs(time))) sn"
+        let number: String
+        if abs(time) < 0.005 {
+            number = "0.00"
+        } else {
+            let sign = time > 0 ? "+" : "−"
+            number = "\(sign)\(String(format: "%.2f", abs(time)))"
+        }
+        // "sn" birimi dile göre değişir (EN: "s").
+        return String(localized: "\(number) sn")
     }
 
     private var rateText: String {

@@ -16,10 +16,11 @@ Yapılacaklar ve ertelenen özellikler: [ROADMAP.md](ROADMAP.md)
 - iOS 17.0+, Swift 6 dil modu, %100 SwiftUI. Varsayılan actor izolasyonu `MainActor` (`SWIFT_DEFAULT_ACTOR_ISOLATION`); arka planda çalışması gereken işler açıkça `nonisolated` / ayrı actor olarak işaretlenir.
 - iOS 17 dışı API kullanılırsa `if #available` ile korunur.
 - View `init`'inde ağır nesne (AVPlayer, ağır ViewModel) oluşturma: SwiftUI `init`'i sık ve hatta ekran açılmadan çağırabilir. Bunları `onAppear`/`.task` içinde oluştur; `!` ile zorla açma kullanma.
-- Proje dili Türkçe (`development: tr`): tarih/saat biçimleri Türkçe görünür.
+- Diller: **Türkçe (kaynak) + İngilizce**. Arayüz metinleri `FrameFlow/Localizable.xcstrings`'te (String Catalog); hazır branş/hareket içeriği `PresetCatalog`'ta (`LocalizedText`).
+- Yeni metin yazarken: `Text("…")`, `Button("…")`, `Label("…", …)` gibi doğrudan yazılan metinler kendiliğinden çevrilir. `String` döndüren yerlerde (ViewModel, enum `title`, hesaplanan özellik) `String(localized: "…")` kullan. Üçlü operatörde iki düz metin (`a ? "x" : "y"`) çeviriyi kaybettirir → `a ? Text("x") : Text("y")`. Yardımcı view parametreleri metin alıyorsa tipi `LocalizedStringKey` olsun. Sayılı ifadelerde İngilizce tekil/çoğul varyasyonu ekle. Yeni anahtarın İngilizcesini catalog'a yazmadan iş bitmiş sayılmaz.
 - Mimari: MVVM + `@Observable`. View dosyaları sadece UI ve etkileşim içerir; medya senkronizasyonu ve dosya işleri `Services/` veya `ViewModels/` katmanındadır.
 - Klasörler: `FrameFlow/Models/`, `FrameFlow/Services/`, `FrameFlow/ViewModels/`, `FrameFlow/Views/`
-- Arayüz: Apple HIG, koyu/açık mod, SF Symbols, sade animasyonlar. Kullanıcıya görünen metinler Türkçe.
+- Arayüz: Apple HIG, koyu/açık mod, SF Symbols, sade animasyonlar. Kaynak metinler Türkçe yazılır, İngilizcesi catalog'a eklenir.
 
 ## Veri katmanı (SwiftData)
 - `Discipline` (branş): id, name, presetKey?, symbolName (SF Symbol), createdAt, `@Relationship(deleteRule: .cascade) var skills: [Skill]`

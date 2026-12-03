@@ -71,7 +71,7 @@ struct KeyMomentStepView: View {
                     .font(.title)
                     .frame(width: 44, height: 44)
             }
-            .accessibilityLabel(player.isPlaying ? "Durdur" : "Oynat")
+            .accessibilityLabel(player.isPlaying ? Text("Durdur") : Text("Oynat"))
 
             Button {
                 player.step(frames: 1)
@@ -109,7 +109,7 @@ struct KeyMomentStepView: View {
     }
 
     private func markButton(
-        _ title: String,
+        _ title: LocalizedStringKey,
         systemImage: String,
         value: Double?,
         action: @escaping () -> Void

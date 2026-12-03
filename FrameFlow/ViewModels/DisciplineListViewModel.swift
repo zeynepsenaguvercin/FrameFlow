@@ -100,15 +100,16 @@ final class DisciplineListViewModel {
 
     func summary(for discipline: Discipline) -> String {
         let count = discipline.skills.count
-        guard count > 0 else { return "Henüz hareket yok" }
-        guard let last = discipline.lastPracticeDate else { return "\(count) hareket" }
+        guard count > 0 else { return String(localized: "Henüz hareket yok") }
+        let moves = String(localized: "\(count) hareket")
+        guard let last = discipline.lastPracticeDate else { return moves }
         // Kısaltılmış birimler ("13 dk. önce") satırın tek satıra sığmasına yardım eder.
-        return "\(count) hareket · \(last.formatted(.relative(presentation: .named, unitsStyle: .abbreviated)))"
+        return "\(moves) · \(last.formatted(.relative(presentation: .named, unitsStyle: .abbreviated)))"
     }
 
     func deletionMessage(for discipline: Discipline) -> String {
         let count = discipline.skills.count
-        guard count > 0 else { return "\"\(discipline.displayName)\" silinecek." }
-        return "\"\(discipline.displayName)\" ve içindeki \(count) hareket, tüm denemeleri ve videolarıyla birlikte kalıcı olarak silinecek."
+        guard count > 0 else { return String(localized: "\"\(discipline.displayName)\" silinecek.") }
+        return String(localized: "\"\(discipline.displayName)\" ve içindeki \(count) hareket, tüm denemeleri ve videolarıyla birlikte kalıcı olarak silinecek.")
     }
 }

@@ -164,10 +164,10 @@ private struct ProgressCard: View {
 
                 HStack(spacing: 10) {
                     if let first = entries.first, let last = entries.last {
-                        frame(entry: first, label: "İlk")
+                        frame(entry: first, label: String(localized: "İlk"))
                         Image(systemName: "arrow.right")
                             .foregroundStyle(.secondary)
-                        frame(entry: last, label: "Son")
+                        frame(entry: last, label: String(localized: "Son"))
                     }
                 }
             }
@@ -182,7 +182,7 @@ private struct ProgressCard: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 150)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            Text("\(label) · \(entry.date.formatted(.dateTime.day().month(.abbreviated)))")
+            Text(verbatim: "\(label) · \(entry.date.formatted(.dateTime.day().month(.abbreviated)))")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -192,7 +192,8 @@ private struct ProgressCard: View {
 // MARK: - Küçük bileşenler
 
 private struct CardHeader: View {
-    let title: String
+    /// `LocalizedStringKey`: çağıran yer düz metin yazınca SwiftUI onu çeviri anahtarı olarak kullanır.
+    let title: LocalizedStringKey
 
     var body: some View {
         Text(title)
@@ -203,7 +204,7 @@ private struct CardHeader: View {
 
 private struct StatTile: View {
     let value: Int
-    let label: String
+    let label: LocalizedStringKey
     let systemImage: String
 
     var body: some View {
@@ -230,9 +231,9 @@ private struct StatTile: View {
 /// İlk kullanım / boş durum kartı.
 private struct HomeMessageCard: View {
     let systemImage: String
-    let title: String
-    let message: String
-    let buttonTitle: String
+    let title: LocalizedStringKey
+    let message: LocalizedStringKey
+    let buttonTitle: LocalizedStringKey
     let action: () -> Void
 
     var body: some View {

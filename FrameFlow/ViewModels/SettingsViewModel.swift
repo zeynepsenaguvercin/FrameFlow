@@ -8,7 +8,7 @@ import Foundation
 /// Ayarlar ekranının verileri: depolama kullanımı ve sürüm.
 @Observable
 final class SettingsViewModel {
-    private(set) var storageText = "Hesaplanıyor…"
+    private(set) var storageText = String(localized: "Hesaplanıyor…")
 
     private let storage: VideoStorageService
 
@@ -20,7 +20,16 @@ final class SettingsViewModel {
     func loadStorageUsage() async {
         let usage = await storage.storageUsage()
         let size = usage.bytes.formatted(.byteCount(style: .file))
-        storageText = "\(usage.videoCount) video · \(size)"
+        // Çoğul ekler dile göre değişir ("1 video" / "2 videos"): sayılı kısmı ayrı çeviriyoruz.
+        let videos = String(localized: "\(usage.videoCount) video")
+        storageText = "\(videos) · \(size)"
+    }
+
+    /// Uygulamanın o an kullandığı dilin kendi dilindeki adı, örn. "Türkçe" / "English".
+    var languageName: String {
+        let code = Bundle.main.preferredLocalizations.first ?? "tr"
+        let locale = Locale(identifier: code)
+        return locale.localizedString(forLanguageCode: code)?.capitalized(with: locale) ?? code
     }
 
     /// Info.plist'teki sürüm ve derleme numarası, örn. "1.0 (1)".

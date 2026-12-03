@@ -35,8 +35,10 @@ struct SkillRowView: View {
     }
 
     private var summary: String {
-        guard let lastEntry else { return "Henüz deneme yok" }
+        guard let lastEntry else { return String(localized: "Henüz deneme yok") }
         let date = lastEntry.date.formatted(.dateTime.day().month(.abbreviated))
-        return "\(skill.entries.count) deneme · son \(date)"
+        let attempts = String(localized: "\(skill.entries.count) deneme")
+        let last = String(localized: "son \(date)")
+        return "\(attempts) · \(last)"
     }
 }

@@ -24,8 +24,8 @@ struct SkillFormView: View {
 
     private var title: String {
         switch mode {
-        case .new: "Yeni hareket"
-        case .edit: "Hareketi düzenle"
+        case .new: String(localized: "Yeni hareket")
+        case .edit: String(localized: "Hareketi düzenle")
         }
     }
 
