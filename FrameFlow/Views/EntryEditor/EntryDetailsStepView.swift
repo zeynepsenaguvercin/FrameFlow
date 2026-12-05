@@ -18,6 +18,7 @@ struct EntryDetailsStepView: View {
 
             Section("Nasıldı?") {
                 StarRatingView(rating: $viewModel.rating)
+                    .sensoryFeedback(.selection, trigger: viewModel.rating)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 4)
             }

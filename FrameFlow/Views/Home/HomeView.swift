@@ -26,7 +26,19 @@ struct HomeView: View {
                 }
                 .padding()
             }
-            .background(Color(.systemGroupedBackground))
+            // Kaydırırken üst ve alt kenarda kademeli bulanıklık (native progressive blur).
+            .progressiveEdgeBlur()
+            // Gradyan kaydırılan içeriğin ARKASINDA sabit duruyor: kartlar üstünden
+            // geçerken cam yüzeylerden süzülerek görünüyor.
+            .background {
+                GeometryReader { proxy in
+                    AnimatedGradientHeader()
+                        .frame(height: proxy.size.height * 0.3)
+                        .frame(maxHeight: .infinity, alignment: .top)
+                }
+                .background(Color(.systemGroupedBackground))
+                .ignoresSafeArea()
+            }
             .navigationTitle(viewModel.greeting())
             .navigationDestination(for: HomeRoute.self) { route in
                 switch route {
@@ -107,14 +119,14 @@ struct HomeView: View {
                     Label("Yeni deneme", systemImage: "video.badge.plus")
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .glassButton(prominent: true)
 
                 if skill.entries.count >= 2 {
                     NavigationLink(value: HomeRoute.compare(skill)) {
                         Label("Karşılaştır", systemImage: "square.split.2x1")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
+                    .glassButton(prominent: false)
                 }
             }
             .font(.subheadline.weight(.semibold))
@@ -248,7 +260,7 @@ private struct HomeMessageCard: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Button(buttonTitle, action: action)
-                .buttonStyle(.borderedProminent)
+                .glassButton(prominent: true)
                 .controlSize(.large)
         }
         .frame(maxWidth: .infinity)
@@ -258,14 +270,11 @@ private struct HomeMessageCard: View {
 }
 
 private extension View {
-    /// Ana sayfa kartlarının ortak görünümü.
+    /// Ana sayfa kartlarının ortak görünümü: Liquid Glass (eski iOS'ta buzlu cam).
     func homeCard() -> some View {
         padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                Color(.secondarySystemGroupedBackground),
-                in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-            )
+            .glassCard()
     }
 }
 

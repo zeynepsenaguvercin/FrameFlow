@@ -16,7 +16,8 @@ struct EntryRowView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(entry.date.formatted(.dateTime.day().month(.wide).year()))
+                // Aynı gün birden çok deneme olabilir; saat onları ayırt ettirir.
+                Text(entry.date.formatted(.dateTime.day().month(.wide).year().hour().minute()))
                     .font(.headline)
                 StarRatingView(rating: entry.rating, size: .caption)
                 if !entry.note.isEmpty {

@@ -1073,6 +1073,22 @@
         }
       }
     },
+    "Henüz başlamadıkların": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not started yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz başlamadıkların"
+          }
+        }
+      }
+    },
     "Henüz deneme yok": {
       "localizations": {
         "en": {
@@ -1933,6 +1949,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "son %@"
+          }
+        }
+      }
+    },
+    "Çalıştıkların": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In progress"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalıştıkların"
           }
         }
       }

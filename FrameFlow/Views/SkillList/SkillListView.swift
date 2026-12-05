@@ -74,24 +74,42 @@ struct SkillListView: View {
 
     // MARK: - Liste
 
+    /// Önce çalışılan hareketler, sonra henüz başlanmamışlar. Kullanıcının asıl
+    /// ilgilendiği şey üstte; boş hareketler altta sade bir liste olarak kalıyor.
     private var skillList: some View {
-        List(skills) { skill in
-            NavigationLink(value: skill) {
-                SkillRowView(skill: skill)
-            }
-            .swipeActions(edge: .trailing) {
-                Button(role: .destructive) {
-                    viewModel.skillPendingDeletion = skill
-                } label: {
-                    Label("Sil", systemImage: "trash")
+        let started = skills.filter { !$0.entries.isEmpty }
+        let notStarted = skills.filter { $0.entries.isEmpty }
+
+        return List {
+            if !started.isEmpty {
+                Section("Çalıştıkların") {
+                    ForEach(started) { skillRow($0) }
                 }
-                Button {
-                    viewModel.formMode = .edit(skill)
-                } label: {
-                    Label("Düzenle", systemImage: "pencil")
-                }
-                .tint(.indigo)
             }
+            if !notStarted.isEmpty {
+                Section("Henüz başlamadıkların") {
+                    ForEach(notStarted) { skillRow($0) }
+                }
+            }
+        }
+    }
+
+    private func skillRow(_ skill: Skill) -> some View {
+        NavigationLink(value: skill) {
+            SkillRowView(skill: skill)
+        }
+        .swipeActions(edge: .trailing) {
+            Button(role: .destructive) {
+                viewModel.skillPendingDeletion = skill
+            } label: {
+                Label("Sil", systemImage: "trash")
+            }
+            Button {
+                viewModel.formMode = .edit(skill)
+            } label: {
+                Label("Düzenle", systemImage: "pencil")
+            }
+            .tint(.gray)
         }
     }
 
@@ -100,6 +118,7 @@ struct SkillListView: View {
     private var emptyState: some View {
         ContentUnavailableView {
             Label("Henüz hareket yok", systemImage: discipline.symbolName)
+                .foregroundStyle(discipline.tint)
         } description: {
             Text("Çalıştığın hareketleri ekle; her birinin denemelerini ayrı takip et.")
         } actions: {

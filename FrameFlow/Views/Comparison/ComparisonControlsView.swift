@@ -9,6 +9,8 @@ import SwiftUI
 struct ComparisonControlsView: View {
     let manager: VideoComparisonManager
 
+    @State private var frameStepCount = 0
+
     private var lower: Double { manager.range.lowerBound }
     private var length: Double { manager.range.upperBound - manager.range.lowerBound }
 
@@ -39,6 +41,7 @@ struct ComparisonControlsView: View {
             HStack(spacing: 36) {
                 Button {
                     manager.step(frames: -1)
+                    frameStepCount += 1
                 } label: {
                     Image(systemName: "backward.frame.fill")
                 }
@@ -55,6 +58,7 @@ struct ComparisonControlsView: View {
 
                 Button {
                     manager.step(frames: 1)
+                    frameStepCount += 1
                 } label: {
                     Image(systemName: "forward.frame.fill")
                 }
@@ -73,6 +77,8 @@ struct ComparisonControlsView: View {
             }
             .font(.title2)
         }
+        .sensoryFeedback(.selection, trigger: frameStepCount)
+        .sensoryFeedback(.selection, trigger: manager.rate)
     }
 
     /// Pozun anına göre konum: "−1.20 sn", "0.00 sn", "+0.43 sn".

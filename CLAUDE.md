@@ -21,6 +21,8 @@ Yapılacaklar ve ertelenen özellikler: [ROADMAP.md](ROADMAP.md)
 - Mimari: MVVM + `@Observable`. View dosyaları sadece UI ve etkileşim içerir; medya senkronizasyonu ve dosya işleri `Services/` veya `ViewModels/` katmanındadır.
 - Klasörler: `FrameFlow/Models/`, `FrameFlow/Services/`, `FrameFlow/ViewModels/`, `FrameFlow/Views/`
 - Arayüz: Apple HIG, koyu/açık mod, SF Symbols, sade animasyonlar. Kaynak metinler Türkçe yazılır, İngilizcesi catalog'a eklenir.
+- Görsel kimlik: ana renk **indigo** (`AccentColor` asset; kodda `.tint` / `Color.accentColor`, sabit `.blue` yazma), yazı tipi sistem SF Pro (yuvarlak değil). Branş renkleri `Discipline.tint` (`Views/Components/Discipline+UI.swift`), seviye renkleri `SkillStatus.tint` (turuncu / mavi / yeşil). Önemli dokunuşlarda `.sensoryFeedback` kullan.
+- Cam yüzeyler: `View.glassCard()` / `View.glassButton(prominent:)` (`Views/Components/Glass.swift`); iOS 26+ `.glassEffect`, öncesinde `.ultraThinMaterial`. Sürüm kontrolünü ekranlara dağıtma, bu yardımcıları kullan. Hareketli başlık: `AnimatedGradientHeader` (şu an Ana Sayfa'da, ekranın üst %30'u).
 
 ## Veri katmanı (SwiftData)
 - `Discipline` (branş): id, name, presetKey?, symbolName (SF Symbol), createdAt, `@Relationship(deleteRule: .cascade) var skills: [Skill]`

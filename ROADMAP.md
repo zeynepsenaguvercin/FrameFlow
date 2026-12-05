@@ -55,6 +55,18 @@ Akış: **Branşlarım → Hareketler → Hareket detayı → (Yeni deneme | Kar
 - [x] 6.4 Hazır içerik: 8 branş, 80 hareket (TR + EN), dil değişince çevrilen adlar, eski kayıtların taşınması
 - [x] 6.5 TR / EN dil desteği: 130 arayüz metni (String Catalog, İngilizce tekil/çoğul), Ayarlar'da uygulama içi dil seçici (Sistem / Türkçe / English)
 
+
+## Faz 7 – Tasarım kimliği
+- [x] 7.1 Ana renk: indigo (açık / koyu mod için ayrı tonlar), normal SF Pro yazı tipi
+- [x] 7.2 Her hazır branşa kendi rengi (ikon kutuları, başlanmamış hareket ikonları)
+- [x] 7.3 Hareket listesi: "Çalıştıkların" / "Henüz başlamadıkların" bölümleri, renkli seviye etiketleri
+- [x] 7.4 Titreşim geri bildirimi: pozun anı, başlangıç/bitiş, kare adımı, hız, puan
+- [x] 7.5 Deneme satırlarında saat (aynı gün eklenen denemeler ayırt edilsin)
+- [x] 7.8 Ana Sayfa: üst %30'da hareketli renk gradyanı (Hareketi Azalt'ta durur)
+- [x] 7.9 Ana Sayfa: Liquid Glass kartlar ve düğmeler (iOS 26+ `.glassEffect`, iOS 17–25 buzlu cam)
+- [ ] 7.6 Branşlarım için 2 sütunlu kart düzeni (değerlendirilecek)
+- [ ] 7.7 Uygulama ikonu
+
 ---
 
 ## Sonraya (aklımızda dursun, ihtiyaç olursa)

@@ -10,6 +10,9 @@ struct KeyMomentStepView: View {
     let viewModel: EntryEditorViewModel
     let player: PlayerController
 
+    /// Kare düğmesine her basışta artar; titreşimi tetiklemek için (`sensoryFeedback`).
+    @State private var frameStepCount = 0
+
     var body: some View {
         VStack(spacing: 16) {
             PlayerView(player: player.player)
@@ -53,12 +56,19 @@ struct KeyMomentStepView: View {
             }
         }
         .padding()
+        // Dokunsal geri bildirim: işaret koyunca ve kare kare ilerlerken hafif bir "tık".
+        // `trigger` değeri her değiştiğinde iOS titreşimi çalar.
+        .sensoryFeedback(.impact(weight: .medium), trigger: viewModel.keyMoment)
+        .sensoryFeedback(.selection, trigger: viewModel.trimStart)
+        .sensoryFeedback(.selection, trigger: viewModel.trimEnd)
+        .sensoryFeedback(.selection, trigger: frameStepCount)
     }
 
     private var playbackControls: some View {
         HStack(spacing: 40) {
             Button {
                 player.step(frames: -1)
+                frameStepCount += 1
             } label: {
                 Image(systemName: "backward.frame.fill")
             }
@@ -75,6 +85,7 @@ struct KeyMomentStepView: View {
 
             Button {
                 player.step(frames: 1)
+                frameStepCount += 1
             } label: {
                 Image(systemName: "forward.frame.fill")
             }

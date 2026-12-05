@@ -12,11 +12,7 @@ struct DisciplineRowView: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: discipline.symbolName)
-                .font(.title2)
-                .foregroundStyle(.tint)
-                .frame(width: 48, height: 48)
-                .background(.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            DisciplineIcon(symbolName: discipline.symbolName, tint: discipline.tint)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(discipline.displayName)
