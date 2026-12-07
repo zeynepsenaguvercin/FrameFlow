@@ -177,6 +177,22 @@
         }
       }
     },
+    "%lld çalışılıyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld in progress"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld çalışılıyor"
+          }
+        }
+      }
+    },
     "5 üzerinden %lld": {
       "localizations": {
         "en": {
@@ -529,6 +545,22 @@
         }
       }
     },
+    "Branşı sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Discipline"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Branşı sil"
+          }
+        }
+      }
+    },
     "Branşı yeniden adlandır": {
       "localizations": {
         "en": {
@@ -717,6 +749,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dil"
+          }
+        }
+      }
+    },
+    "Diğer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer"
           }
         }
       }
@@ -2077,6 +2125,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "İlk denemeni ekle"
+          }
+        }
+      }
+    },
+    "İlk hareketini seç ve bir deneme ekle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a move and add your first attempt."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk hareketini seç ve bir deneme ekle."
           }
         }
       }

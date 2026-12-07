@@ -34,7 +34,9 @@ struct DisciplineListView: View {
             }
             // Tüm sayfa geçişleri kökte tanımlı: hangi değer gelirse hangi ekran açılır.
             .navigationDestination(for: Discipline.self) { discipline in
-                SkillListView(discipline: discipline)
+                SkillListView(discipline: discipline) {
+                    viewModel.deleteAfterLeavingPage(discipline, from: modelContext)
+                }
             }
             .navigationDestination(for: Skill.self) { skill in
                 SkillDetailView(skill: skill)
@@ -59,7 +61,7 @@ struct DisciplineListView: View {
                     }
                 }
             } message: { discipline in
-                Text(viewModel.deletionMessage(for: discipline))
+                Text(DisciplineListViewModel.deletionMessage(for: discipline))
             }
             .alert("Branşı yeniden adlandır", isPresented: $viewModel.isRenaming) {
                 TextField("Branş adı", text: $viewModel.renameText)
@@ -70,24 +72,36 @@ struct DisciplineListView: View {
     }
 
     private var disciplineList: some View {
-        List(disciplines) { discipline in
-            NavigationLink(value: discipline) {
-                DisciplineRowView(discipline: discipline, summary: viewModel.summary(for: discipline))
-            }
-            .swipeActions(edge: .trailing) {
-                Button(role: .destructive) {
-                    viewModel.disciplinePendingDeletion = discipline
-                } label: {
-                    Label("Sil", systemImage: "trash")
+        // `List` yerine `ScrollView` + `LazyVStack`: kartlar serbestçe tasarlanabiliyor.
+        // `Lazy`: kart ancak ekrana yaklaşınca oluşturulur (küçük resimler gereksiz yüklenmez).
+        ScrollView {
+            LazyVStack(spacing: 14) {
+                ForEach(viewModel.ordered(disciplines)) { discipline in
+                    NavigationLink(value: discipline) {
+                        DisciplineCardView(discipline: discipline, summary: viewModel.summary(for: discipline))
+                    }
+                    .buttonStyle(.plain)
+                    // Kaydırarak silme yalnızca `List` satırlarında var; kartlarda basılı tutunca
+                    // açılan menü kullanılır.
+                    .contextMenu {
+                        Button {
+                            viewModel.startRenaming(discipline)
+                        } label: {
+                            Label("Yeniden adlandır", systemImage: "pencil")
+                        }
+                        Button(role: .destructive) {
+                            viewModel.disciplinePendingDeletion = discipline
+                        } label: {
+                            Label("Sil", systemImage: "trash")
+                        }
+                    }
                 }
-                Button {
-                    viewModel.startRenaming(discipline)
-                } label: {
-                    Label("Yeniden adlandır", systemImage: "pencil")
-                }
-                .tint(.indigo)
             }
+            .padding()
         }
+        .progressiveEdgeBlur()
+        // Bilerek gradyan yok: renk branş kartlarından geliyor.
+        .background(Color(.systemGroupedBackground))
     }
 
     private var emptyState: some View {

@@ -64,7 +64,7 @@ Akış: **Branşlarım → Hareketler → Hareket detayı → (Yeni deneme | Kar
 - [x] 7.5 Deneme satırlarında saat (aynı gün eklenen denemeler ayırt edilsin)
 - [x] 7.8 Ana Sayfa: üst %30'da hareketli renk gradyanı (Hareketi Azalt'ta durur)
 - [x] 7.9 Ana Sayfa: Liquid Glass kartlar ve düğmeler (iOS 26+ `.glassEffect`, iOS 17–25 buzlu cam)
-- [ ] 7.6 Branşlarım için 2 sütunlu kart düzeni (değerlendirilecek)
+- [x] 7.6 Branşlarım kart düzeni: büyük cam kartlar (branş rengi, son 4 denemenin küçük resmi), gradyansız arka plan, basılı tutunca yeniden adlandır / sil
 - [ ] 7.7 Uygulama ikonu
 
 ---

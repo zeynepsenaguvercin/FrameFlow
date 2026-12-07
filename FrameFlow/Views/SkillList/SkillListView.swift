@@ -9,9 +9,13 @@ import SwiftData
 /// Ekran 1: Bir branşın hareketleri.
 struct SkillListView: View {
     let discipline: Discipline
+    /// Branş silinmek istendiğinde çağrılır. Silmeyi bu sayfa değil, gezinme yığınını
+    /// yöneten Branşlarım ekranı yapar: önce bu sayfayı kapatıp sonra silmesi gerekiyor.
+    var onDeleteDiscipline: (() -> Void)? = nil
 
     @Environment(\.modelContext) private var modelContext
     @State private var viewModel = SkillListViewModel()
+    @State private var isConfirmingDisciplineDeletion = false
 
     /// `@Query` yerine doğrudan ilişkiyi kullanıyoruz: `@Model` nesneleri gözlemlenebilir
     /// olduğu için bu branşa hareket eklenince / silinince liste kendiliğinden yenilenir.
@@ -52,7 +56,30 @@ struct SkillListView: View {
                     }
                 }
             }
+            if onDeleteDiscipline != nil {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        Button("Branşı sil", systemImage: "trash", role: .destructive) {
+                            isConfirmingDisciplineDeletion = true
+                        }
+                    } label: {
+                        Label("Diğer", systemImage: "ellipsis")
+                    }
+                }
+            }
         }
+        .confirmationDialog(
+            "Branş silinsin mi?",
+            isPresented: $isConfirmingDisciplineDeletion,
+            titleVisibility: .visible
+        ) {
+            Button("Sil", role: .destructive) {
+                onDeleteDiscipline?()
+            }
+        } message: {
+            Text(DisciplineListViewModel.deletionMessage(for: discipline))
+        }
+        .sensoryFeedback(.warning, trigger: isConfirmingDisciplineDeletion) { _, new in new }
         .sheet(item: $viewModel.formMode) { mode in
             SkillFormView(mode: mode)
         }
