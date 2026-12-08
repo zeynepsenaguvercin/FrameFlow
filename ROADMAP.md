@@ -65,7 +65,12 @@ Akış: **Branşlarım → Hareketler → Hareket detayı → (Yeni deneme | Kar
 - [x] 7.8 Ana Sayfa: üst %30'da hareketli renk gradyanı (Hareketi Azalt'ta durur)
 - [x] 7.9 Ana Sayfa: Liquid Glass kartlar ve düğmeler (iOS 26+ `.glassEffect`, iOS 17–25 buzlu cam)
 - [x] 7.6 Branşlarım kart düzeni: büyük cam kartlar (branş rengi, son 4 denemenin küçük resmi), gradyansız arka plan, basılı tutunca yeniden adlandır / sil
-- [ ] 7.7 Uygulama ikonu
+- [x] 7.7 Uygulama ikonu: F | ꟻ (F ve ayna görüntüsü, indigo), açık / koyu / renklendirilmiş
+
+## Faz 8 – Motivasyon
+- [x] 8.1 Haftalık hedef: haftada kaç gün (varsayılan 3), Ana Sayfa'da halka + haftanın günleri, dokununca hedef seçimi
+- [x] 8.2 "Bir ay önceki sen": yaklaşık bir ay önceki deneme ile en yenisi, dokununca tam o çift karşılaştırılır
+- [x] 8.3 Seviye atlama kutlaması: hareket "Ustalaşıldı"ya geçince konfeti + ilk ve son deneme
 
 ---
 

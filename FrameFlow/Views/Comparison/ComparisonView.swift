@@ -8,6 +8,9 @@ import SwiftUI
 /// Ekran 3: İki denemeyi pozun anına göre hizalı karşılaştırma.
 struct ComparisonView: View {
     let skill: Skill
+    /// İsteğe bağlı başlangıç çifti; verilmezse ilk ve son deneme.
+    var from: PracticeEntry? = nil
+    var to: PracticeEntry? = nil
 
     /// ViewModel `init` içinde DEĞİL, ekran göründüğünde oluşturulur.
     /// SwiftUI bir view'ın `init`'ini ekran her yeniden çizildiğinde tekrar çağırabilir;
@@ -30,7 +33,7 @@ struct ComparisonView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if viewModel == nil {
-                viewModel = ComparisonViewModel(skill: skill)
+                viewModel = ComparisonViewModel(skill: skill, from: from, to: to)
             }
         }
         .onDisappear {

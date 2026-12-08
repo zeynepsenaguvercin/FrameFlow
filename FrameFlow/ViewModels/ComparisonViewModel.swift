@@ -45,15 +45,18 @@ final class ComparisonViewModel {
 
     @ObservationIgnored private let storage: VideoStorageService
 
-    /// Varsayılan çift: ilk ve son deneme (en büyük gelişimi gösterir).
+    /// Varsayılan çift: ilk ve son deneme (en büyük gelişimi gösterir). `from` / `to`
+    /// verilirse o çiftle açılır (örn. Ana Sayfa'daki "Bir ay önceki sen" kartı).
     /// En az iki deneme yoksa `nil` döner (failable init): karşılaştıracak bir şey yok.
-    init?(skill: Skill, storage: VideoStorageService = .shared) {
+    init?(skill: Skill, from: PracticeEntry? = nil, to: PracticeEntry? = nil,
+          storage: VideoStorageService = .shared) {
         let sorted = skill.sortedEntries
         guard sorted.count >= 2, let first = sorted.first, let last = sorted.last else { return nil }
         self.storage = storage
         entries = sorted
-        entryA = first
-        entryB = last
+        // Verilen deneme bu harekete ait değilse (silinmiş olabilir) varsayılana dön.
+        entryA = from.flatMap { e in sorted.first { $0 == e } } ?? first
+        entryB = to.flatMap { e in sorted.first { $0 == e } } ?? last
         rebuild()
     }
 

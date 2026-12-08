@@ -13,6 +13,8 @@ struct SkillFormView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @State private var draft: SkillDraft
+    /// Kayıtla "Ustalaşıldı"ya geçen hareket: kutlama ekranı açılır, kapanınca form da kapanır.
+    @State private var celebratingSkill: Skill?
 
     init(mode: SkillFormMode) {
         self.mode = mode
@@ -60,12 +62,18 @@ struct SkillFormView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Kaydet") {
-                        draft.save(for: mode, in: modelContext)
-                        dismiss()
+                        if let mastered = draft.save(for: mode, in: modelContext) {
+                            celebratingSkill = mastered
+                        } else {
+                            dismiss()
+                        }
                     }
                     .disabled(!draft.isValid)
                 }
             }
+        }
+        .fullScreenCover(item: $celebratingSkill, onDismiss: { dismiss() }) { skill in
+            MasteryCelebrationView(skill: skill)
         }
     }
 }

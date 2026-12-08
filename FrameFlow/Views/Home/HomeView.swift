@@ -15,6 +15,8 @@ struct HomeView: View {
     @Query(sort: \PracticeEntry.date, order: .reverse) private var entries: [PracticeEntry]
     @Query private var disciplines: [Discipline]
     @State private var viewModel = HomeViewModel()
+    @AppStorage(WeeklyGoal.storageKey) private var weeklyGoal = WeeklyGoal.defaultDays
+    @State private var isEditingGoal = false
 
     private var summary: HomeSummary { HomeSummary(entries: entries) }
 
@@ -44,6 +46,7 @@ struct HomeView: View {
                 switch route {
                 case .skill(let skill): SkillDetailView(skill: skill)
                 case .compare(let skill): ComparisonView(skill: skill)
+                case .comparePair(let skill, let from, let to): ComparisonView(skill: skill, from: from, to: to)
                 }
             }
             .onChange(of: viewModel.pickerItem) {
@@ -51,6 +54,9 @@ struct HomeView: View {
             }
             .sheet(item: $viewModel.editorRequest) { request in
                 EntryEditorView(request: request)
+            }
+            .sheet(isPresented: $isEditingGoal) {
+                WeeklyGoalSheet(daysDone: summary.weekDayCount)
             }
         }
     }
@@ -67,8 +73,11 @@ struct HomeView: View {
             ) { selectedTab = .disciplines }
         } else if let skill = summary.lastSkill {
             continueCard(skill: skill, lastDate: summary.lastPracticeDate)
-            weekCard(summary: summary)
-            if let progressSkill = summary.progressSkill {
+            WeeklyGoalCard(summary: summary, goal: weeklyGoal) { isEditingGoal = true }
+            // Önce "bir ay önceki sen"; henüz bir aylık geçmiş yoksa ilk ve son deneme.
+            if let moment = summary.pastMoment {
+                PastMomentCard(moment: moment)
+            } else if let progressSkill = summary.progressSkill {
                 ProgressCard(skill: progressSkill)
             }
         } else {
@@ -141,19 +150,6 @@ struct HomeView: View {
         let relative = lastDate.formatted(.relative(presentation: .named, unitsStyle: .abbreviated))
         return discipline.isEmpty ? relative : "\(discipline) · \(relative)"
     }
-
-    // MARK: - Bu hafta
-
-    private func weekCard(summary: HomeSummary) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            CardHeader(title: "Bu hafta")
-            HStack(spacing: 12) {
-                StatTile(value: summary.weekEntryCount, label: "deneme", systemImage: "video")
-                StatTile(value: summary.weekSkillCount, label: "hareket", systemImage: "figure.yoga")
-            }
-        }
-        .homeCard()
-    }
 }
 
 // MARK: - Son gelişimin
@@ -201,6 +197,71 @@ private struct ProgressCard: View {
     }
 }
 
+// MARK: - Bir ay önceki sen
+
+/// Yaklaşık bir ay önceki deneme ile en yenisi yan yana; dokununca tam bu çift karşılaştırılır.
+private struct PastMomentCard: View {
+    let moment: ProgressMoment
+
+    var body: some View {
+        NavigationLink(value: HomeRoute.comparePair(moment.skill, from: moment.then, to: moment.latest)) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    // Bir aydan çok daha eskiyse "bir ay" demek yanlış olur.
+                    if moment.dayGap <= 45 {
+                        CardHeader(title: "Bir ay önceki sen")
+                    } else {
+                        CardHeader(title: "Geçmişteki sen")
+                    }
+                    Spacer()
+                    Text(moment.skill.displayName)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
+                HStack(spacing: 10) {
+                    MomentFrame(entry: moment.then, label: moment.then.date.formatted(.dateTime.day().month(.abbreviated)))
+                    Image(systemName: "arrow.right")
+                        .foregroundStyle(.secondary)
+                    MomentFrame(entry: moment.latest, label: latestLabel)
+                }
+
+                Text("\(moment.dayGap) gün, \(moment.entryCount) deneme. Yan yana bak, farkı gör.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            .homeCard()
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// En yeni deneme bugünse "Bugün", değilse tarihi.
+    private var latestLabel: String {
+        Calendar.current.isDateInToday(moment.latest.date)
+            ? String(localized: "Bugün")
+            : moment.latest.date.formatted(.dateTime.day().month(.abbreviated))
+    }
+}
+
+/// Karttaki büyük küçük resim + altındaki tarih etiketi.
+private struct MomentFrame: View {
+    let entry: PracticeEntry
+    let label: String
+
+    var body: some View {
+        VStack(spacing: 6) {
+            ThumbnailView(fileName: entry.thumbnailFileName)
+                .frame(maxWidth: .infinity)
+                .frame(height: 150)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            Text(verbatim: label)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
 // MARK: - Küçük bileşenler
 
 private struct CardHeader: View {
@@ -211,32 +272,6 @@ private struct CardHeader: View {
         Text(title)
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.secondary)
-    }
-}
-
-private struct StatTile: View {
-    let value: Int
-    let label: LocalizedStringKey
-    let systemImage: String
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: systemImage)
-                .font(.title3)
-                .foregroundStyle(.tint)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(value, format: .number)
-                    .font(.title2.weight(.semibold))
-                    .monospacedDigit()
-                Text(label)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity)
-        .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
 

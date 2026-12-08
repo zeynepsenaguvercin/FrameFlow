@@ -93,6 +93,16 @@
         }
       }
     },
+    "%lld gün, %lld deneme. Yan yana bak, farkı gör.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld days, %2$lld attempts. See the difference side by side."
+          }
+        }
+      }
+    },
     "%lld hareket": {
       "localizations": {
         "en": {
@@ -337,6 +347,16 @@
         }
       }
     },
+    "Bir ay önceki sen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You, a Month Ago"
+          }
+        }
+      }
+    },
     "Bir branş ekle; hareketlerini ve denemelerini onun altında takip et.": {
       "localizations": {
         "en": {
@@ -429,6 +449,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bitiş"
+          }
+        }
+      }
+    },
+    "Bitti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
@@ -605,6 +635,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu hafta"
+          }
+        }
+      }
+    },
+    "Bugün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
           }
         }
       }
@@ -897,6 +937,16 @@
         }
       }
     },
+    "Geçmişteki sen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You, Back Then"
+          }
+        }
+      }
+    },
     "Gizlilik": {
       "localizations": {
         "en": {
@@ -941,6 +991,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Günaydın"
+          }
+        }
+      }
+    },
+    "Haftada %lld gün": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day a week"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days a week"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftada %lld gün"
+          }
+        }
+      }
+    },
+    "Haftalık hedef": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly Goal"
+          }
+        }
+      }
+    },
+    "Haftalık hedef: %lld günün %lld günü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly goal: %2$lld of %1$lld days"
+          }
+        }
+      }
+    },
+    "Haftaya başlayalım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's start the week"
           }
         }
       }
@@ -1121,6 +1229,44 @@
         }
       }
     },
+    "Hedef tamam!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal reached!"
+          }
+        }
+      }
+    },
+    "Hedefe %lld gün kaldı": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day to go"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days to go"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hedefe %lld gün kaldı"
+          }
+        }
+      }
+    },
     "Henüz başlamadıkların": {
       "localizations": {
         "en": {
@@ -1213,6 +1359,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaldığın yerden devam"
+          }
+        }
+      }
+    },
+    "Kapat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         }
       }
@@ -1437,6 +1593,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pozun anı"
+          }
+        }
+      }
+    },
+    "Pratik yaptığın her gün sayılır; aynı gün kaç deneme eklediğin fark etmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every day you practice counts, no matter how many attempts you add that day."
           }
         }
       }
@@ -1841,6 +2007,16 @@
         }
       }
     },
+    "Yan yana izle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch Side by Side"
+          }
+        }
+      }
+    },
     "Yeni deneme": {
       "localizations": {
         "en": {
@@ -2033,6 +2209,16 @@
         }
       }
     },
+    "Önerilen: 3 gün. Dinlenme günleri de gelişimin parçası.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested: 3 days. Rest days are part of progress too."
+          }
+        }
+      }
+    },
     "Örn. Kontorsiyon": {
       "localizations": {
         "en": {
@@ -2109,6 +2295,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İlk"
+          }
+        }
+      }
+    },
+    "İlk denemen %@. Toplam %lld deneme.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your first attempt was %1$@. %2$lld attempts in total."
           }
         }
       }
