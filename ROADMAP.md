@@ -72,6 +72,16 @@ Akış: **Branşlarım → Hareketler → Hareket detayı → (Yeni deneme | Kar
 - [x] 8.2 "Bir ay önceki sen": yaklaşık bir ay önceki deneme ile en yenisi, dokununca tam o çift karşılaştırılır
 - [x] 8.3 Seviye atlama kutlaması: hareket "Ustalaşıldı"ya geçince konfeti + ilk ve son deneme
 
+## Faz 9 – App Store'a hazırlık (1.0)
+- [x] 9.1 Gizlilik manifesti (`PrivacyInfo.xcprivacy`): veri toplanmıyor, izleme yok, `UserDefaults` gerekçesi
+- [x] 9.2 Şifreleme beyanı (`ITSAppUsesNonExemptEncryption = NO`)
+- [x] 9.3 İlk sürüm yalnızca iPhone ve yalnızca dikey ekran
+- [ ] 9.4 Apple Developer Program üyeliği, App Store Connect'te uygulama kaydı
+- [ ] 9.5 Gizlilik politikası sayfası (GitHub Pages)
+- [ ] 9.6 Mağaza metinleri (TR + EN): ad, alt başlık, açıklama, anahtar kelimeler
+- [ ] 9.7 Ekran görüntüleri (6.9 inç iPhone, gerçek yoga videolarıyla)
+- [ ] 9.8 Arşiv → TestFlight'ta temiz kurulum testi → incelemeye gönder
+
 ---
 
 ## Sonraya (aklımızda dursun, ihtiyaç olursa)
@@ -86,3 +96,5 @@ Akış: **Branşlarım → Hareketler → Hareket detayı → (Yeni deneme | Kar
 - Swift Charts ile ilerleme ekranı
 - Live Activities
 - 4. sekme: İlerleme (grafikler)
+- iCloud eşitleme (SwiftData + CloudKit, giriş ekranı yok); önce ilişki dizileri isteğe bağlı yapılmalı (`[Skill]?`), yayından sonra olduğu için `VersionedSchema` ile geçiş gerekir. Videolar iCloud Drive'da ayrıca taşınır.
+- iPad desteği ve yatay ekran
