@@ -41,6 +41,7 @@ struct SkillDraft {
             let skill = Skill(name: trimmedName, status: status, targetNote: trimmedTargetNote)
             context.insert(skill)
             skill.discipline = discipline
+            context.saveNow("Hareket")
             return nil
         case .edit(let skill):
             let becameMastered = skill.status != .mastered && status == .mastered && !skill.entries.isEmpty
@@ -51,6 +52,7 @@ struct SkillDraft {
             skill.name = preset?.name.matches(trimmedName) == true ? "" : trimmedName
             skill.targetNote = preset?.note.matches(trimmedTargetNote) == true ? "" : trimmedTargetNote
             skill.status = status
+            guard context.saveNow("Hareket") else { return nil }
             return becameMastered ? skill : nil
         }
     }

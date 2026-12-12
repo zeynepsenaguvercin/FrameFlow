@@ -227,8 +227,17 @@ final class EntryEditorViewModel {
             entry.trimEnd = trimEnd
         }
 
-        didSave = true
         player?.teardown()
+
+        // Autosave'i beklemeden diske yaz: kullanıcı hemen uygulamayı kapatsa da deneme kalır.
+        guard context.saveNow("Deneme") else {
+            // Kayıt olmadıysa yeni denemenin kopyalanan dosyaları sahipsiz kalmasın.
+            if isNew {
+                storage.deleteFiles(videoFileName: videoFileName, thumbnailFileName: finalThumbnail)
+            }
+            return
+        }
+        didSave = true
     }
 
     /// Yeni denemeden vazgeçilirse diske kopyalanan video ve küçük resim silinir.

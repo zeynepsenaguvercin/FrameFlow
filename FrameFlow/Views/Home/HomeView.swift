@@ -119,7 +119,7 @@ struct HomeView: View {
             }
             .buttonStyle(.plain)
 
-            HStack(spacing: 10) {
+            AdaptiveButtonRow(spacing: 10) {
                 PhotosPicker(
                     selection: $viewModel.pickerItem,
                     matching: .videos,

@@ -69,6 +69,7 @@ final class SkillListViewModel {
             context.insert(skill)
             skill.discipline = discipline
         }
+        context.saveNow("Hazır hareketler")
     }
 
     // MARK: - Silme

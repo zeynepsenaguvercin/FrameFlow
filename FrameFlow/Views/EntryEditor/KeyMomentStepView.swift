@@ -103,8 +103,10 @@ struct KeyMomentStepView: View {
             Button {
                 viewModel.markKeyMoment()
             } label: {
+                // Simge metnin üstünde (yan düğmelerle aynı düzen): dar ekranda daha az genişlik ister.
                 VStack(spacing: 2) {
-                    Label("Pozun anı", systemImage: viewModel.keyMoment == nil ? "star" : "star.fill")
+                    Image(systemName: viewModel.keyMoment == nil ? "star" : "star.fill")
+                    Text("Pozun anı")
                         .font(.headline)
                     Text(viewModel.keyMoment?.timecode ?? "—")
                         .font(.caption2.monospacedDigit())
@@ -112,11 +114,17 @@ struct KeyMomentStepView: View {
                 .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
+            // Yer daraldığında önce ana düğme yerini alsın; yan düğmeler sığmazsa küçülür.
+            .layoutPriority(1)
 
             markButton("Bitiş", systemImage: "arrow.left.to.line", value: viewModel.trimEnd) {
                 viewModel.markTrimEnd()
             }
         }
+        // Dar ekranda ve büyük yazı boyutunda kelimeler ortadan bölünmesin
+        // ("Başlangı-ç" gibi): her satır tek satır kalır, gerekirse yazı küçülür.
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
     }
 
     private func markButton(
@@ -133,7 +141,8 @@ struct KeyMomentStepView: View {
                     .font(.caption2.monospacedDigit())
                     .foregroundStyle(.primary)
             }
-            .frame(width: 72)
+            // Sabit genişlik yerine en az 72 nokta: büyük yazıda düğme biraz genişleyebilir.
+            .frame(minWidth: 72)
         }
         .buttonStyle(.bordered)
     }

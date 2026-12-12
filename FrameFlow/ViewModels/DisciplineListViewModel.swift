@@ -102,6 +102,7 @@ final class DisciplineListViewModel {
             discipline = Discipline(name: name, symbolName: DisciplinePreset.customSymbolName)
         }
         context.insert(discipline)
+        guard context.saveNow("Branş") else { return }
         path.append(discipline)
     }
 
@@ -117,6 +118,8 @@ final class DisciplineListViewModel {
         if let discipline = disciplineBeingRenamed, !trimmed.isEmpty {
             // Hazır adla aynıysa boş bırak: dil değişince çevirisi gelmeye devam etsin.
             discipline.name = discipline.preset?.name.matches(trimmed) == true ? "" : trimmed
+            // Model kendi context'ini bilir; ViewModel'e ayrıca context taşımaya gerek yok.
+            discipline.modelContext?.saveNow("Branş adı")
         }
         disciplineBeingRenamed = nil
     }

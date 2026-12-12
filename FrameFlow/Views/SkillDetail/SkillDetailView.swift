@@ -130,7 +130,7 @@ struct SkillDetailView: View {
     }
 
     private var actionButtons: some View {
-        HStack(spacing: 12) {
+        AdaptiveButtonRow(spacing: 12) {
             // Karşılaştırma için en az iki deneme gerekir.
             if skill.entries.count >= 2 {
                 Button {
