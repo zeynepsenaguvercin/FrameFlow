@@ -67,7 +67,7 @@ struct HomeView: View {
         if disciplines.isEmpty {
             HomeMessageCard(
                 systemImage: "figure.yoga",
-                title: "FrameFlow'a hoş geldin",
+                title: "FlowSide'a hoş geldin",
                 message: "Bir branş seç, hareketlerini ekle ve denemelerini yan yana kıyasla.",
                 buttonTitle: "Branş seç"
             ) { selectedTab = .disciplines }

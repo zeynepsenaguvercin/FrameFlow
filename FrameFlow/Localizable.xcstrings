@@ -857,18 +857,18 @@
         }
       }
     },
-    "FrameFlow'a hoş geldin": {
+    "FlowSide'a hoş geldin": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to FrameFlow"
+            "value": "Welcome to FlowSide"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "FrameFlow'a hoş geldin"
+            "value": "FlowSide'a hoş geldin"
           }
         }
       }
@@ -1911,18 +1911,18 @@
         }
       }
     },
-    "Video seçerken Apple'ın kendi seçicisi açılır. FrameFlow galerini göremez; yalnızca seçtiğin videoyu alır. Bu yüzden izin istemiyoruz.": {
+    "Video seçerken Apple'ın kendi seçicisi açılır. FlowSide galerini göremez; yalnızca seçtiğin videoyu alır. Bu yüzden izin istemiyoruz.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When you pick a video, Apple's own picker opens. FrameFlow can't see your library; it only receives the video you choose. That's why we don't ask for permission."
+            "value": "When you pick a video, Apple's own picker opens. FlowSide can't see your library; it only receives the video you choose. That's why we don't ask for permission."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Video seçerken Apple'ın kendi seçicisi açılır. FrameFlow galerini göremez; yalnızca seçtiğin videoyu alır. Bu yüzden izin istemiyoruz."
+            "value": "Video seçerken Apple'ın kendi seçicisi açılır. FlowSide galerini göremez; yalnızca seçtiğin videoyu alır. Bu yüzden izin istemiyoruz."
           }
         }
       }

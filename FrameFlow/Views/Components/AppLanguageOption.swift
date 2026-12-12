@@ -9,7 +9,7 @@ import Foundation
 ///
 /// iOS, bir uygulamanın dilini `AppleLanguages` tercihine bakarak seçer. Bu anahtarı
 /// uygulamanın kendi `UserDefaults`'una yazınca, uygulama bir sonraki açılışta o dille
-/// başlar. iOS Ayarlar → FrameFlow → Dil seçeneği de arka planda aynı anahtarı kullanır.
+/// başlar. iOS Ayarlar → FlowSide → Dil seçeneği de arka planda aynı anahtarı kullanır.
 enum AppLanguageOption: String, CaseIterable, Identifiable {
     case system
     case turkish = "tr"

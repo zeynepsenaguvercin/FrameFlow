@@ -12,7 +12,7 @@ struct PrivacyInfoView: View {
             Section {
                 privacyRow(
                     title: "Galerine erişmiyoruz",
-                    detail: "Video seçerken Apple'ın kendi seçicisi açılır. FrameFlow galerini göremez; yalnızca seçtiğin videoyu alır. Bu yüzden izin istemiyoruz.",
+                    detail: "Video seçerken Apple'ın kendi seçicisi açılır. FlowSide galerini göremez; yalnızca seçtiğin videoyu alır. Bu yüzden izin istemiyoruz.",
                     systemImage: "photo.on.rectangle"
                 )
                 privacyRow(

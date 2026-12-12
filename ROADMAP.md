@@ -1,4 +1,4 @@
-# FrameFlow – Yol Haritası
+# FlowSide – Yol Haritası
 
 Hedef: Önce **ana iskelet** (2 ana iş: deneme ekle, karşılaştır). Her adım tek başına derlenebilir ve commit'lenebilir olmalı.
 
@@ -76,7 +76,9 @@ Akış: **Branşlarım → Hareketler → Hareket detayı → (Yeni deneme | Kar
 - [x] 9.1 Gizlilik manifesti (`PrivacyInfo.xcprivacy`): veri toplanmıyor, izleme yok, `UserDefaults` gerekçesi
 - [x] 9.2 Şifreleme beyanı (`ITSAppUsesNonExemptEncryption = NO`)
 - [x] 9.3 İlk sürüm yalnızca iPhone ve yalnızca dikey ekran
-- [ ] 9.4 Apple Developer Program üyeliği, App Store Connect'te uygulama kaydı
+- [x] 9.4a Apple Developer Program üyeliği (onaylandı)
+- [x] 9.4b Ad değişikliği: "FrameFlow" mağazada dolu olduğu için **FlowSide** (Bundle ID `com.ZeynepSena.FlowSide`)
+- [ ] 9.4c App Store Connect'te uygulama kaydı (TR: "FlowSide: Video Karşılaştır", EN: "FlowSide: Video Compare")
 - [ ] 9.5 Gizlilik politikası sayfası (GitHub Pages)
 - [ ] 9.6 Mağaza metinleri (TR + EN): ad, alt başlık, açıklama, anahtar kelimeler
 - [ ] 9.7 Ekran görüntüleri (6.9 inç iPhone, gerçek yoga videolarıyla)

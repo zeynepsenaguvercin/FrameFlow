@@ -3,7 +3,7 @@
 <!--
   Gizlilik manifesti: App Store'a uygulamanın hangi verileri topladığını ve
   "gerekçe isteyen" (required reason) API'leri neden kullandığını bildirir.
-  FrameFlow hiçbir veri toplamaz ve izleme yapmaz; videolar cihazdan çıkmaz.
+  FlowSide hiçbir veri toplamaz ve izleme yapmaz; videolar cihazdan çıkmaz.
 -->
 <plist version="1.0">
 <dict>

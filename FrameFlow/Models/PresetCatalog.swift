@@ -10,8 +10,9 @@ import Foundation
 /// Uygulamanın o an kullandığı dil.
 ///
 /// `Bundle.main.preferredLocalizations` uygulamanın desteklediği diller arasından
-/// kullanıcının seçtiğini verir (iOS Ayarlar → FrameFlow → Dil). Desteklenmeyen
-/// bir dil seçilirse iOS geliştirme dilimize (Türkçe) döner.
+/// kullanıcının seçtiğini verir (iOS Ayarlar → FlowSide → Dil). Desteklenmeyen
+/// bir dil seçilirse iOS yedek dile döner: target'taki `DEVELOPMENT_LANGUAGE = en`
+/// sayesinde İngilizce (kaynak metinler yine Türkçe yazılır).
 nonisolated enum AppLanguage: Sendable {
     case turkish
     case english

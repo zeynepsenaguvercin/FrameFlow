@@ -1,6 +1,8 @@
-# FrameFlow – Proje Kuralları
+# FlowSide – Proje Kuralları
 
-FrameFlow, hareket çalışması yapanların (ilk hedef: **yoga**) antrenman videolarını hareket bazlı saklayıp iki denemeyi **Üst-alt (Split)** veya **Hayalet (Ghost overlay)** modunda senkron karşılaştırdığı bir iOS uygulamasıdır.
+FlowSide, hareket çalışması yapanların (ilk hedef: **yoga**) antrenman videolarını hareket bazlı saklayıp iki denemeyi **Üst-alt (Split)** veya **Hayalet (Ghost overlay)** modunda senkron karşılaştırdığı bir iOS uygulamasıdır.
+
+**Ad:** Kullanıcının gördüğü ad **FlowSide** (ana ekran adı `INFOPLIST_KEY_CFBundleDisplayName`, Bundle ID `com.ZeynepSena.FlowSide`). Xcode projesi, target, modül ve klasörler iç kod adı **FrameFlow** olarak kalır; yeniden adlandırma riskli ve kullanıcıya görünmez. Arayüz metinlerinde her zaman "FlowSide" yaz.
 
 Yapılacaklar ve ertelenen özellikler: [ROADMAP.md](ROADMAP.md)
 
@@ -16,7 +18,7 @@ Yapılacaklar ve ertelenen özellikler: [ROADMAP.md](ROADMAP.md)
 - iOS 17.0+, Swift 6 dil modu, %100 SwiftUI. Varsayılan actor izolasyonu `MainActor` (`SWIFT_DEFAULT_ACTOR_ISOLATION`); arka planda çalışması gereken işler açıkça `nonisolated` / ayrı actor olarak işaretlenir.
 - iOS 17 dışı API kullanılırsa `if #available` ile korunur.
 - View `init`'inde ağır nesne (AVPlayer, ağır ViewModel) oluşturma: SwiftUI `init`'i sık ve hatta ekran açılmadan çağırabilir. Bunları `onAppear`/`.task` içinde oluştur; `!` ile zorla açma kullanma.
-- Diller: **Türkçe (kaynak) + İngilizce**. Arayüz metinleri `FrameFlow/Localizable.xcstrings`'te (String Catalog); hazır branş/hareket içeriği `PresetCatalog`'ta (`LocalizedText`).
+- Diller: **Türkçe (kaynak) + İngilizce**. Desteklenmeyen telefon dillerinde uygulama **İngilizce** açılır: uygulama target'ında `DEVELOPMENT_LANGUAGE = en` (Info.plist'te `CFBundleDevelopmentRegion`). Proje seviyesindeki geliştirme dili `tr` kalır; String Catalog'un kaynak dili odur, değiştirme. Arayüz metinleri `FrameFlow/Localizable.xcstrings`'te (String Catalog); hazır branş/hareket içeriği `PresetCatalog`'ta (`LocalizedText`).
 - Yeni metin yazarken: `Text("…")`, `Button("…")`, `Label("…", …)` gibi doğrudan yazılan metinler kendiliğinden çevrilir. `String` döndüren yerlerde (ViewModel, enum `title`, hesaplanan özellik) `String(localized: "…")` kullan. Üçlü operatörde iki düz metin (`a ? "x" : "y"`) çeviriyi kaybettirir → `a ? Text("x") : Text("y")`. Yardımcı view parametreleri metin alıyorsa tipi `LocalizedStringKey` olsun. Sayılı ifadelerde İngilizce tekil/çoğul varyasyonu ekle. Yeni anahtarın İngilizcesini catalog'a yazmadan iş bitmiş sayılmaz.
 - Mimari: MVVM + `@Observable`. View dosyaları sadece UI ve etkileşim içerir; medya senkronizasyonu ve dosya işleri `Services/` veya `ViewModels/` katmanındadır.
 - Klasörler: `FrameFlow/Models/`, `FrameFlow/Services/`, `FrameFlow/ViewModels/`, `FrameFlow/Views/`
